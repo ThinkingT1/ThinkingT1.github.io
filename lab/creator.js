@@ -260,10 +260,10 @@ function updateCardHints() {
         hint('views', r.reach === null ? '' : t('h_views', { x: fmtPct(r.reach, r.reach < 0.1 ? 1 : 0) }));
         hint('er', t('h_er'));
         hint('ctr', t('h_ctr'));
-        hint('fee', t('h_fee', { x: money(num(c.fee)) }));
+        hint('fee', `${money(num(c.fee))} ${Lab.altMoney(num(c.fee))}`);
         hint('posts', t('h_posts', { x: money(r.cost) }));
     });
-    $('[data-echo="aov"]').textContent = money(num(product.aov));
+    $('[data-echo="aov"]').textContent = `${money(num(product.aov))} ${Lab.altMoney(num(product.aov))}`;
 }
 
 function syncProductInputs() {
@@ -332,6 +332,7 @@ function renderBars(results) {
         const val = document.createElement('div');
         val.className = 'cbar-val';
         val.textContent = text;
+        if (v !== null && metric !== 'roas') val.insertAdjacentHTML('beforeend', Lab.altTag(v));
         if (best.has(i)) {
             const tag = document.createElement('span');
             tag.className = 'best-tag';

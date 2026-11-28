@@ -75,7 +75,6 @@
             <h1 class="lab-title reveal"><span data-i18n="labTitleA">Campaign Planner</span> <span class="gradient-text" data-i18n="labTitleB">&amp; Simulator</span></h1>
             <p class="lab-lede reveal" data-i18n="labLede">Pick a product, set its price, and see how discounts, channel choices and ad spend decide whether a campaign actually makes money.</p>
             <div class="lab-notes reveal">
-                <span class="note-chip" data-rate-note hidden><i class="fas fa-exchange-alt"></i> <span data-rate-text></span></span>
                 <span class="note-chip"><i class="fas fa-flask"></i> <span data-i18n="noteDemo">Interactive demo</span></span>
                 <span class="note-chip"><i class="fas fa-info-circle"></i> <span data-i18n="noteAssume">Illustrative assumptions, not industry benchmarks</span></span>
             </div>
@@ -107,6 +106,7 @@
                                 <input type="number" id="plan-price" class="field" min="10000" max="50000000" step="1000" inputmode="numeric">
                                 <span class="affix" data-currency-symbol>₫</span>
                             </div>
+                            <p class="hint" id="price-alt"></p>
                         </div>
 
                         <div class="range-field">

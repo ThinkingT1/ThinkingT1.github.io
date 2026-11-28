@@ -1127,3 +1127,36 @@ button.plan-card:hover { border-color: var(--accent); transform: translateY(-4px
     .cbar-val { grid-column: 2; grid-row: 1; flex-direction: row; align-items: center; gap: 8px; }
     .cbar-track { grid-column: 1 / -1; }
 }
+
+/* =========================================================
+   CONVERTED AMOUNTS (≈ other currency) + PRODUCT PHOTOS
+   ========================================================= */
+.alt-money {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: help;
+}
+.stat-tile-value .alt-money,
+.kpi-value .alt-money,
+.plan-card .alt-money { display: block; margin-top: 2px; }
+.kpi-value .alt-money { font-size: 0.85rem; }
+.kpi-value.is-good .alt-money, .kpi-value.is-bad .alt-money { color: var(--muted); }
+.mock-price-row .alt-money { flex-basis: 100%; margin-top: -2px; }
+.cbar-val .alt-money { font-size: 0.74rem; }
+.mock.is-compact .alt-money, .plan-grid.is-compact .alt-money { display: none; }
+
+/* Product photos: shown when lab/img/<name>.jpg exists, otherwise the icon remains */
+.mock-media { position: relative; overflow: hidden; }
+.mock-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+}
+.mock:hover .mock-media img { transform: scale(1.05); }

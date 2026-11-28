@@ -289,10 +289,11 @@ let countdownTimer = null;
 // =========================================================
 const pct = x => fmtNum(x, 1);
 
-function mockShell({ icon, tone, title, meta, body, compact }) {
+function mockShell({ icon, tone, img, title, meta, body, compact }) {
+    const photo = img ? `<img src="img/${img}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
     return `
         <div class="mock${compact ? ' is-compact' : ''}">
-            <div class="mock-media tone-${tone}"><i class="${icon}" aria-hidden="true"></i></div>
+            <div class="mock-media tone-${tone}"><i class="${icon}" aria-hidden="true"></i>${photo}</div>
             <div class="mock-body">
                 <p class="mock-title">${title}</p>
                 <p class="mock-meta">${meta}</p>
@@ -315,7 +316,7 @@ function planCards(variant, { interactive, selected, compact }) {
             `<li class="${on ? 'on' : 'off'}"><i class="fas ${on ? 'fa-check' : 'fa-times'}" aria-hidden="true"></i> ${t(`feat_${f}`)}</li>`).join('');
         const inner = `
             <span class="plan-name">${t(`plan_${id}`)}</span>
-            <span class="plan-price">${price(P().plans[id])}<small>${t('perMonth')}</small></span>
+            <span class="plan-price">${price(P().plans[id])}<small>${t('perMonth')}</small></span>${Lab.altTagOfDisplay(P().plans[id])}
             <ul class="plan-feats">${feats}</ul>`;
         const cls = `plan-card${selected === id ? ' is-selected' : ''}`;
         return interactive
@@ -330,16 +331,16 @@ function renderMock(id, variant, { compact = false, interactive = false, selecte
         case 'framing': {
             const badge = variant === 'A' ? t('saveAmount', { x: price(P().save) }) : t('pctOff', { x: pct(20.1) });
             return mockShell({
-                compact, icon: 'fas fa-headphones', tone: 1,
+                compact, icon: 'fas fa-headphones', tone: 1, img: 'headphones',
                 title: t('prodHeadphones'), meta: t('prodHeadphonesMeta'),
-                body: `<div class="mock-price-row"><span class="mock-price">${price(P().hpNow)}</span><s class="mock-old">${price(P().hpOld)}</s></div>
+                body: `<div class="mock-price-row"><span class="mock-price">${price(P().hpNow)}</span><s class="mock-old">${price(P().hpOld)}</s>${Lab.altTagOfDisplay(P().hpNow)}</div>
                        <span class="mock-badge">${badge}</span>`,
             });
         }
         case 'anchoring': {
             const note = variant === 'A' ? t('anchorHigh', { x: price(P().bagHigh) }) : t('anchorLow', { x: price(P().bagLow) });
             return mockShell({
-                compact, icon: 'fas fa-briefcase', tone: 2,
+                compact, icon: 'fas fa-briefcase', tone: 2, img: 'leather-bag',
                 title: t('prodBag'), meta: t('prodBagMeta'),
                 body: `<p class="mock-hidden-price"><i class="fas fa-lock" aria-hidden="true"></i> ${t('priceHidden')}</p>
                        <p class="mock-note"><i class="fas fa-info-circle" aria-hidden="true"></i> ${note}</p>`,
@@ -357,19 +358,19 @@ function renderMock(id, variant, { compact = false, interactive = false, selecte
                    <li class="cue-hot"><i class="fas fa-stopwatch" aria-hidden="true"></i> ${t('endsIn', { time: `<span class="countdown" data-countdown>02:14:37</span>` })}</li>
                    <li class="cue-hot"><i class="fas fa-eye" aria-hidden="true"></i> ${t('viewing', { n: 12 })}</li>`;
             return mockShell({
-                compact, icon: 'fas fa-shoe-prints', tone: 3,
+                compact, icon: 'fas fa-shoe-prints', tone: 3, img: 'sneakers',
                 title: t('prodSneakers'), meta: t('prodSneakersMeta'),
-                body: `<div class="mock-price-row"><span class="mock-price">${price(P().sneakers)}</span></div>
+                body: `<div class="mock-price-row"><span class="mock-price">${price(P().sneakers)}</span>${Lab.altTagOfDisplay(P().sneakers)}</div>
                        <ul class="mock-cues">${cues}<li><i class="fas fa-undo" aria-hidden="true"></i> ${t('freeReturns')}</li></ul>`,
             });
         }
         case 'shipping': {
             const body = variant === 'A'
-                ? `<div class="mock-price-row"><span class="mock-price">${price(P().skinBase)}</span></div>
+                ? `<div class="mock-price-row"><span class="mock-price">${price(P().skinBase)}</span>${Lab.altTagOfDisplay(P().skinBase)}</div>
                    <p class="mock-ship">${t('plusShipping', { x: price(P().skinShip) })}</p>`
-                : `<div class="mock-price-row"><span class="mock-price">${price(P().skinTotal)}</span></div>
+                : `<div class="mock-price-row"><span class="mock-price">${price(P().skinTotal)}</span>${Lab.altTagOfDisplay(P().skinTotal)}</div>
                    <span class="mock-badge is-green"><i class="fas fa-truck" aria-hidden="true"></i> ${t('freeShipping')}</span>`;
-            return mockShell({ compact, icon: 'fas fa-spa', tone: 4, title: t('prodSkincare'), meta: t('prodSkincareMeta'), body });
+            return mockShell({ compact, icon: 'fas fa-spa', tone: 4, img: 'skincare', title: t('prodSkincare'), meta: t('prodSkincareMeta'), body });
         }
         default:
             return '';
