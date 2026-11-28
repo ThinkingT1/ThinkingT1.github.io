@@ -1,16 +1,42 @@
+'use strict';
+
 // ==========================================
-// 1. DICTIONARY & BILINGUAL TOGGLE
+// 1. DICTIONARY (EN / VN)
 // ==========================================
 const translations = {
     en: {
-        subtitle: "E-Commerce & Digital Marketing Specialist",
+        // Nav & hero
+        navAbout: "About",
+        navWork: "Work",
+        navExp: "Experience",
+        navContact: "Contact",
+        statusText: "Open to new opportunities",
+        heroHi: "Hi, I'm",
+        heroLede: "I work where code meets consumer psychology — building web products and data-driven marketing for the social commerce era.",
+        roles: [
+            "E-Commerce & Digital Marketing Specialist",
+            "Front-End & Flutter Developer",
+            "Social Commerce Content Creator"
+        ],
+        scrollCue: "Scroll",
+        musicApp: "Music App",
         downloadCv: "Download CV",
         contactMe: "Contact Me",
+        apiGreeting: "👋 Hello visitor from ",
+        greetingFallback: "👋 Welcome to my digital space!",
+
+        // About (bento)
         aboutTitle: "About Me",
         objTitle: "Objectives",
         objText: "Being a senior student majoring in E-Commerce at UIT-VNU, I've developed a strong interest in the psychological side of digital platforms. After spending time building practical projects with Flutter and Firebase, I realized I want to move beyond just technical execution to understand the \"why\" behind user actions. I am particularly interested in exploring influencer marketing and social commerce.",
         focusTitle: "Professional Focus",
         focusText: "Building on my technical background, my professional focus lies at the intersection of digital marketing, consumer psychology, and business strategy. I am eager to explore how data-driven marketing, influencer dynamics, and emerging social commerce trends impact consumer decision-making and drive sustainable business growth.",
+        basedIn: "Based in",
+        cityName: "Ho Chi Minh City, Vietnam",
+        statProjects: "Featured projects",
+        statVideos: "Short-form videos produced",
+        statIelts: "IELTS band score",
+        statLangs: "Languages spoken",
         hobbiesTitle: "Interests & Hobbies",
         hobby1: "Video Editing (CapCut, Picsart)",
         hobby2: "MOBA Enthusiast",
@@ -23,19 +49,26 @@ const translations = {
         uniName: "University of Information Technology (UIT) - VNU HCMC",
         gpaTag: "GPA:",
         hsDegree: "High School Diploma",
+
+        // Skills & certs
+        toolkitEyebrow: "Toolkit",
         skillsTitle: "Skills & Expertise",
         skillDev: "Development",
         skillEcom: "E-Commerce",
-        skillEcomText: "Website Architecture, Social Commerce, Marketing Strategy",
         skillSoft: "Soft Skills",
-        skillSoftText: "Team Collaboration, Decision-Making",
-        currencyTitle: "<i class=\"fas fa-exchange-alt\"></i> Live Currency Converter",
-        currencyDesc: "A real-time E-Commerce utility fetching live exchange rates via API.",
-        convertBtn: "Convert",
+        chipArch: "Website Architecture",
+        chipMkt: "Marketing Strategy",
+        chipTeam: "Team Collaboration",
+        chipDecision: "Decision-Making",
         certTitle: "Certifications",
         certEng: "English Proficiency",
         certJap: "Japanese Proficiency",
+
+        // Projects
         projTitle: "Featured Projects",
+        featuredTag: "Featured",
+        viewRepo: "Repository",
+        liveSite: "Live Site",
         proj1Title: "Sunshade E-Commerce Website",
         proj1Text: "Acted as the Website Front-End Developer and led Keyword Planning for a team of 6. Created the website and optimized the search engine utilizing Google Search Console, Google Analytics 4, Google Keyword Planner, and Google Looker Studio.",
         proj2Title: "Social Commerce via TikTok Live",
@@ -48,6 +81,9 @@ const translations = {
         proj5Text: "Engineered a real-time multiplayer chess platform with a terminal-themed UI. Leveraged Appwrite for live game state synchronization and matchmaking, alongside chess.js for robust move validation and custom HUD tracking.",
         musicWebTitle: "Experience My Music Web App",
         musicWebDesc: "Want to see my code in action? Check out my custom-built music streaming platform powered by Cloudflare R2, Appwrite, and the iTunes API.",
+        launchPlayer: "Launch Music Player",
+
+        // Experience
         expTitle: "Working Experience",
         jobTitle: "Technical Marketing & Web Operations Lead (Intern)",
         jobTask1Tag: "System Administration:",
@@ -65,25 +101,62 @@ const translations = {
         job2Task3Text: "Consistently achieved strict BPO performance metrics including CSAT, First Contact Resolution (FCR), and Average Handle Time (AHT) while maintaining meticulous policy adherence to prevent airline financial penalties (ADMs).",
         job2Task4Tag: "Consumer Behavior & CRM:",
         job2Task4Text: "Acted as a frontline mediator for global travel disputes, observing real-time customer friction points in the digital booking journey to analyze digital trust, user experience (UX), and platform abandonment.",
-        footerText: "Built with HTML, CSS & JS.",
-        apiGreeting: "👋 Hello visitor from ", 
+
+        // Playground
+        playEyebrow: "Playground",
+        playTitle: "Live Tools & Data",
+        currencyTitle: "<i class=\"fas fa-exchange-alt\"></i> Live Currency Converter",
+        currencyDesc: "A real-time E-Commerce utility fetching live exchange rates via API.",
+        convertBtn: "Convert",
+        currencyInvalid: "Please enter a valid amount.",
+        currencyError: "Error fetching rates. Please try again.",
+        analyticsTitle: "Live Portfolio Analytics",
+        analyticsDesc: "Transparency is key in data-driven marketing. Here is the live, real-time traffic data for this exact portfolio, pulled securely from GA4 via Looker Studio.",
+
+        // Contact & footer
         contactSectionTitle: "Get In Touch",
+        contactHeadline: "Let's build something <span class=\"gradient-text\">together.</span>",
         contactSectionDesc: "Whether you have a question, a project proposal, or just want to say hi, I'll try my best to get back to you!",
         formName: "Your Name",
         formEmail: "Your Email Address",
         formMessage: "How can I help you?",
         formSubmit: "Send Message",
-        analyticsTitle: "Live Portfolio Analytics",
+        footerText: "Built with HTML, CSS & JS.",
+        viewsLabel: "Total Portfolio Views 👀",
     },
     vn: {
-        subtitle: "Chuyên viên Thương mại Điện tử & Digital Marketing",
+        // Nav & hero
+        navAbout: "Giới thiệu",
+        navWork: "Dự án",
+        navExp: "Kinh nghiệm",
+        navContact: "Liên hệ",
+        statusText: "Sẵn sàng cho cơ hội mới",
+        heroHi: "Xin chào, tôi là",
+        heroLede: "Tôi làm việc ở điểm giao giữa lập trình và tâm lý người tiêu dùng — xây dựng sản phẩm web và marketing dựa trên dữ liệu cho kỷ nguyên social commerce.",
+        roles: [
+            "Chuyên viên Thương mại Điện tử & Digital Marketing",
+            "Lập trình viên Front-End & Flutter",
+            "Nhà sáng tạo nội dung Social Commerce"
+        ],
+        scrollCue: "Cuộn xuống",
+        musicApp: "Ứng dụng Nhạc",
         downloadCv: "Tải CV",
         contactMe: "Liên hệ",
+        apiGreeting: "👋 Chào người bạn đến từ ",
+        greetingFallback: "👋 Chào mừng bạn đến với portfolio của tôi!",
+
+        // About (bento)
         aboutTitle: "Giới thiệu",
         objTitle: "Mục tiêu Nghề nghiệp",
         objText: "Là sinh viên năm cuối chuyên ngành Thương mại Điện tử tại UIT-VNU, tôi có niềm đam mê mãnh liệt với khía cạnh tâm lý học trên các nền tảng kỹ thuật số. Sau thời gian thực hiện các dự án thực tế với Flutter và Firebase, tôi nhận ra mình muốn tiến xa hơn việc chỉ triển khai kỹ thuật thuần túy, để thực sự hiểu rõ 'lý do' đằng sau hành vi của người dùng. Tôi đặc biệt hứng thú với việc khám phá Influencer Marketing và Social Commerce.",
         focusTitle: "Trọng tâm Chuyên môn",
         focusText: "Dựa trên nền tảng kỹ thuật sẵn có, sự tập trung của tôi nằm ở điểm giao thoa giữa Digital Marketing, tâm lý học hành vi người tiêu dùng và chiến lược kinh doanh. Tôi mong muốn khám phá cách thức tiếp thị dựa trên dữ liệu (data-driven), sức ảnh hưởng của KOL/KOC và các xu hướng Social Commerce đang tác động đến quyết định mua hàng và thúc đẩy tăng trưởng kinh doanh bền vững.",
+        basedIn: "Đang sống tại",
+        cityName: "TP. Hồ Chí Minh, Việt Nam",
+        statProjects: "Dự án nổi bật",
+        statVideos: "Video ngắn đã sản xuất",
+        statIelts: "Điểm IELTS",
+        statLangs: "Ngôn ngữ sử dụng",
         hobbiesTitle: "Sở thích Cá nhân",
         hobby1: "Edit Video (CapCut, Picsart)",
         hobby2: "Đam mê Game MOBA",
@@ -96,19 +169,26 @@ const translations = {
         uniName: "Trường Đại học Công nghệ Thông tin (UIT) - ĐHQG TP.HCM",
         gpaTag: "Điểm trung bình:",
         hsDegree: "Bằng Tốt nghiệp THPT",
+
+        // Skills & certs
+        toolkitEyebrow: "Kỹ năng",
         skillsTitle: "Kỹ năng & Chuyên môn",
         skillDev: "Phát triển Web/App",
         skillEcom: "Thương mại Điện tử",
-        skillEcomText: "Kiến trúc Website, Social Commerce, Chiến lược Marketing",
         skillSoft: "Kỹ năng Mềm",
-        skillSoftText: "Làm việc Nhóm, Ra quyết định dựa trên dữ liệu",
-        currencyTitle: "<i class=\"fas fa-exchange-alt\"></i> Chuyển đổi Tiền tệ Trực tiếp",
-        currencyDesc: "Tiện ích Thương mại Điện tử xử lý tỷ giá hối đoái theo thời gian thực qua API.",
-        convertBtn: "Chuyển đổi",
+        chipArch: "Kiến trúc Website",
+        chipMkt: "Chiến lược Marketing",
+        chipTeam: "Làm việc Nhóm",
+        chipDecision: "Ra quyết định dựa trên dữ liệu",
         certTitle: "Chứng chỉ",
         certEng: "Năng lực Tiếng Anh",
         certJap: "Năng lực Tiếng Nhật",
+
+        // Projects
         projTitle: "Dự án Nổi bật",
+        featuredTag: "Nổi bật",
+        viewRepo: "Mã nguồn",
+        liveSite: "Xem trực tiếp",
         proj1Title: "Website Thương mại Điện tử Sunshade",
         proj1Text: "Đảm nhận vai trò Front-End Developer và dẫn dắt phần Keyword Planning cho nhóm 6 người. Xây dựng website và tối ưu hóa công cụ tìm kiếm sử dụng Google Search Console, GA4, Google Keyword Planner và Looker Studio.",
         proj2Title: "Social Commerce qua TikTok Live",
@@ -121,6 +201,9 @@ const translations = {
         proj5Text: "Xây dựng nền tảng cờ vua đa người chơi thời gian thực với giao diện phong cách terminal. Ứng dụng Appwrite để đồng bộ trạng thái và ghép trận, kết hợp cùng chess.js để xác thực nước đi.",
         musicWebTitle: "Trải Nghiệm Ứng Dụng Nghe Nhạc",
         musicWebDesc: "Bạn muốn xem code hoạt động thực tế? Hãy trải nghiệm nền tảng nghe nhạc trực tuyến do tôi tự xây dựng, được vận hành bởi Cloudflare R2, Appwrite và iTunes API.",
+        launchPlayer: "Mở Trình Phát Nhạc",
+
+        // Experience
         expTitle: "Kinh nghiệm Làm việc",
         jobTitle: "Trưởng nhóm Technical Marketing & Vận hành Web (Thực tập sinh)",
         jobTask1Tag: "Quản trị Hệ thống:",
@@ -138,328 +221,476 @@ const translations = {
         job2Task3Text: "Liên tục đạt các chỉ số hiệu suất BPO nghiêm ngặt (CSAT, FCR, AHT), đồng thời tuân thủ chính sách chặt chẽ để tránh các khoản phạt tài chính từ hãng hàng không (ADM).",
         job2Task4Tag: "Hành vi Người tiêu dùng & CRM:",
         job2Task4Text: "Đóng vai trò điều phối viên cho các tranh chấp du lịch toàn cầu, quan sát các điểm nghẽn thực tế của khách hàng để phân tích trải nghiệm người dùng (UX) và tỷ lệ từ bỏ nền tảng.",
-        footerText: "Được xây dựng bằng HTML, CSS & JS.",
-        apiGreeting: "👋 Chào người bạn đến từ ",
+
+        // Playground
+        playEyebrow: "Thử nghiệm",
+        playTitle: "Công cụ & Dữ liệu Trực tiếp",
+        currencyTitle: "<i class=\"fas fa-exchange-alt\"></i> Chuyển đổi Tiền tệ Trực tiếp",
+        currencyDesc: "Tiện ích Thương mại Điện tử xử lý tỷ giá hối đoái theo thời gian thực qua API.",
+        convertBtn: "Chuyển đổi",
+        currencyInvalid: "Vui lòng nhập số tiền hợp lệ.",
+        currencyError: "Lỗi tải tỷ giá. Vui lòng thử lại.",
+        analyticsTitle: "Phân tích Dữ liệu Trực tiếp",
+        analyticsDesc: "Minh bạch là chìa khóa trong marketing dựa trên dữ liệu. Đây là dữ liệu lưu lượng truy cập thời gian thực của chính portfolio này, được lấy an toàn từ GA4 qua Looker Studio.",
+
+        // Contact & footer
         contactSectionTitle: "Liên Hệ",
+        contactHeadline: "Cùng nhau tạo nên điều <span class=\"gradient-text\">tuyệt vời.</span>",
         contactSectionDesc: "Dù bạn có câu hỏi, đề xuất dự án hay chỉ muốn kết nối, mình sẽ cố gắng phản hồi bạn sớm nhất có thể!",
         formName: "Tên của bạn",
         formEmail: "Địa chỉ Email",
         formMessage: "Mình có thể giúp gì cho bạn?",
         formSubmit: "Gửi Tin Nhắn",
-        analyticsTitle: "Phân tích Dữ liệu Trực tiếp",
+        footerText: "Được xây dựng bằng HTML, CSS & JS.",
+        viewsLabel: "Tổng lượt xem Portfolio 👀",
     }
 };
 
-const langToggleBtn = document.getElementById('lang-toggle');
-let currentLang = localStorage.getItem('lang') || 'en';
-let userCity = ""; // Store the API city globally 
+// ==========================================
+// HELPERS
+// ==========================================
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-function setLanguage(lang) {
-    langToggleBtn.innerText = lang === 'en' ? 'VN' : 'EN';
-    
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-            el.innerHTML = translations[lang][key]; // Must be innerHTML to render HTML icons inside strings
+function trackEvent(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params);
+}
+
+// ==========================================
+// 2. ROTATING TYPEWRITER (roles cycle per language)
+// ==========================================
+const typewriter = (() => {
+    const el = $('#typewriter');
+    let timer = null;
+    let roles = [];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function tick() {
+        const word = roles[roleIndex];
+        if (!deleting) {
+            charIndex++;
+            el.textContent = word.slice(0, charIndex);
+            if (charIndex === word.length) {
+                deleting = true;
+                timer = setTimeout(tick, 2200);
+                return;
+            }
+            timer = setTimeout(tick, 45);
+        } else {
+            charIndex--;
+            el.textContent = word.slice(0, charIndex);
+            if (charIndex === 0) {
+                deleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                timer = setTimeout(tick, 350);
+                return;
+            }
+            timer = setTimeout(tick, 22);
         }
-    });
-
-    // Also handle input placeholders if present
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (translations[lang][key]) {
-            el.setAttribute('placeholder', translations[lang][key]);
-        }
-    });
-
-    subtitleText = translations[lang]['subtitle'];
-    const typewriterElement = document.getElementById('typewriter');
-    if (typeIndex >= subtitleText.length || typeIndex === 0) {
-         typewriterElement.innerHTML = subtitleText;
-         typeIndex = subtitleText.length;
     }
 
-    if (userCity !== "") {
-        document.getElementById('api-greeting').innerHTML = `${translations[lang]['apiGreeting']} <span style="color: var(--accent);">${userCity}</span>!`;
-    }
+    return {
+        start(list, delay = 400) {
+            clearTimeout(timer);
+            roles = list;
+            roleIndex = 0;
+            charIndex = 0;
+            deleting = false;
+            if (reduceMotion) {
+                el.textContent = list[0];
+                return;
+            }
+            el.textContent = '';
+            timer = setTimeout(tick, delay);
+        }
+    };
+})();
+
+// ==========================================
+// 3. BILINGUAL TOGGLE
+// ==========================================
+const langToggleBtn = $('#lang-toggle');
+let currentLang = localStorage.getItem('lang') === 'vn' ? 'vn' : 'en';
+
+function setLanguage(lang, typeDelay) {
+    const dict = translations[lang];
+    document.documentElement.lang = lang === 'vn' ? 'vi' : 'en';
+    langToggleBtn.textContent = lang === 'en' ? 'VN' : 'EN';
+    langToggleBtn.setAttribute('aria-label', lang === 'en' ? 'Chuyển sang tiếng Việt' : 'Switch to English');
+
+    $$('[data-i18n]').forEach(el => {
+        const value = dict[el.dataset.i18n];
+        if (typeof value === 'string') el.innerHTML = value; // innerHTML so icons/spans in strings render
+    });
+
+    $$('[data-i18n-placeholder]').forEach(el => {
+        const value = dict[el.dataset.i18nPlaceholder];
+        if (value) el.setAttribute('placeholder', value);
+    });
+
+    renderGreeting();
+    typewriter.start(dict.roles, typeDelay);
 }
 
 langToggleBtn.addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'vn' : 'en';
     localStorage.setItem('lang', currentLang);
     setLanguage(currentLang);
-    
-    // Clear currency result on language switch to prevent mixed languages
-    document.getElementById('currency-result').innerHTML = "---";
 
-    // GA4 Tracking
-    if (typeof gtag === 'function') {
-        gtag('event', 'language_switch', { 'selected_language': currentLang });
-    }
+    // Clear currency result on language switch to prevent mixed languages
+    resultDisplay.innerHTML = '---';
+
+    trackEvent('language_switch', { selected_language: currentLang });
 });
 
 // ==========================================
-// 2. LIVE CURRENCY CONVERTER API
+// 4. IP GEOLOCATION GREETING (GEOJS)
 // ==========================================
-const convertBtn = document.getElementById('convert-btn');
-const amountInput = document.getElementById('currency-amount');
-const baseSelect = document.getElementById('currency-base');
-const targetSelect = document.getElementById('currency-target');
-const resultDisplay = document.getElementById('currency-result');
+const greetingEl = $('#api-greeting');
+let userCity = '';
+let greetingState = 'pending'; // 'pending' | 'city' | 'fallback'
+
+function renderGreeting() {
+    const dict = translations[currentLang];
+    if (greetingState === 'city') {
+        greetingEl.textContent = dict.apiGreeting;
+        const city = document.createElement('span');
+        city.className = 'accent';
+        city.textContent = userCity; // textContent: never inject API data as HTML
+        greetingEl.append(city, '!');
+    } else if (greetingState === 'fallback') {
+        greetingEl.textContent = dict.greetingFallback;
+    }
+}
+
+async function fetchPersonalizedGreeting() {
+    try {
+        const response = await fetch('https://get.geojs.io/v1/ip/geo.json');
+        if (!response.ok) throw new Error('API request failed');
+        const data = await response.json();
+        if (!data.city) throw new Error('City not found in data');
+        userCity = data.city;
+        greetingState = 'city';
+    } catch (error) {
+        console.warn('Location API blocked. Using fallback.');
+        greetingState = 'fallback';
+    }
+    renderGreeting();
+}
+
+// ==========================================
+// 5. LIVE CURRENCY CONVERTER API
+// ==========================================
+const convertBtn = $('#convert-btn');
+const amountInput = $('#currency-amount');
+const baseSelect = $('#currency-base');
+const targetSelect = $('#currency-target');
+const resultDisplay = $('#currency-result');
+const resultWrap = $('.converter-result');
 
 async function convertCurrency() {
-    const amount = amountInput.value;
+    const dict = translations[currentLang];
+    const amount = Number(amountInput.value);
     const base = baseSelect.value;
     const target = targetSelect.value;
 
-    // Validation
-    if (amount === '' || amount <= 0) {
-        resultDisplay.innerHTML = currentLang === 'en' ? "Please enter a valid amount." : "Vui lòng nhập số tiền hợp lệ.";
+    if (!amountInput.value || !(amount > 0)) {
+        resultDisplay.textContent = dict.currencyInvalid;
         return;
     }
 
-    // Disable button and Show Loading state
     convertBtn.disabled = true;
-    convertBtn.style.opacity = '0.7';
-    resultDisplay.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; 
+    resultDisplay.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
     try {
         const response = await fetch(`https://api.exchangerate-api.com/v4/latest/${base}`);
-        if (!response.ok) throw new Error("API failed");
-        
+        if (!response.ok) throw new Error('API failed');
+
         const data = await response.json();
         const rate = data.rates[target];
-        const convertedAmount = (amount * rate).toFixed(2);
+        const converted = Number((amount * rate).toFixed(2));
 
-        // Format numbers beautifully (e.g. 1,000,000)
         const locale = currentLang === 'en' ? 'en-US' : 'vi-VN';
-        const formattedAmount = new Intl.NumberFormat(locale).format(amount);
-        const formattedResult = new Intl.NumberFormat(locale).format(convertedAmount);
+        const fmt = new Intl.NumberFormat(locale);
+        resultDisplay.innerHTML = `${fmt.format(amount)} ${base} = <span class="accent">${fmt.format(converted)} ${target}</span>`;
 
-        resultDisplay.innerHTML = `${formattedAmount} ${base} = <span style="color: var(--accent);">${formattedResult} ${target}</span>`;
-        
-        // GA4 Tracking
-        if (typeof gtag === 'function') {
-            gtag('event', 'currency_converted', { 'base': base, 'target': target });
-        }
+        // Little "pop" so the new value feels alive
+        resultWrap.classList.remove('pop');
+        void resultWrap.offsetWidth;
+        resultWrap.classList.add('pop');
+
+        trackEvent('currency_converted', { base, target });
     } catch (error) {
-        console.error("Currency API Error:", error);
-        resultDisplay.innerHTML = currentLang === 'en' ? "Error fetching rates. Please try again." : "Lỗi tải tỷ giá. Vui lòng thử lại.";
+        console.error('Currency API Error:', error);
+        resultDisplay.textContent = dict.currencyError;
     } finally {
         convertBtn.disabled = false;
-        convertBtn.style.opacity = '1';
     }
 }
 
 convertBtn.addEventListener('click', convertCurrency);
+amountInput.addEventListener('keydown', e => { if (e.key === 'Enter') convertCurrency(); });
 
 // ==========================================
-// 3. IP GEOLOCATION API (GEOJS)
+// 6. PERSISTENT THEME TOGGLE (circular reveal)
 // ==========================================
-async function fetchPersonalizedGreeting() {
-    const greetingElement = document.getElementById('api-greeting');
-    try {
-        const response = await fetch('https://get.geojs.io/v1/ip/geo.json');
-        if (!response.ok) throw new Error("API request failed");
-        const data = await response.json();
+const themeToggle = $('#theme-toggle');
+const root = document.documentElement;
 
-        if (data.city) {
-            userCity = data.city; 
-            greetingElement.innerHTML = `${translations[currentLang]['apiGreeting']} <span style="color: var(--accent);">${userCity}</span>!`;
-        } else {
-            throw new Error("City not found in data");
-        }
-    } catch (error) {
-        console.warn("Location API blocked. Using fallback.");
-        const fallbackText = currentLang === 'en' 
-            ? "👋 Welcome to my digital space!" 
-            : "👋 Chào mừng bạn đến với portfolio của tôi!";
-        greetingElement.innerHTML = fallbackText;
-    }
+function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    themeToggle.innerHTML = theme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#07090d' : '#f4f6fb');
 }
 
-// ==========================================
-// 4. PERSISTENT THEME TOGGLE
-// ==========================================
-const themeToggle = document.getElementById('theme-toggle');
-const htmlElement = document.documentElement;
-const savedTheme = localStorage.getItem('theme') || 'dark';
-htmlElement.setAttribute('data-theme', savedTheme);
-updateToggleIcon(savedTheme);
+applyTheme(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
 
-themeToggle.addEventListener('click', () => {
-    const currentTheme = htmlElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    htmlElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateToggleIcon(newTheme);
-    
-    // GA4 Tracking
-    if (typeof gtag === 'function') {
-        gtag('event', 'theme_change', { 'selected_theme': newTheme });
+themeToggle.addEventListener('click', e => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    const swap = () => {
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+    };
+
+    if (!document.startViewTransition || reduceMotion) {
+        swap();
+    } else {
+        const rect = themeToggle.getBoundingClientRect();
+        const x = e.clientX || rect.left + rect.width / 2;
+        const y = e.clientY || rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const transition = document.startViewTransition(swap);
+        transition.ready.then(() => {
+            root.animate(
+                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' }
+            );
+        });
     }
+
+    trackEvent('theme_change', { selected_theme: next });
 });
 
-function updateToggleIcon(theme) {
-    themeToggle.innerHTML = theme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-}
-
 // ==========================================
-// 5. BILINGUAL TYPEWRITER EFFECT
+// 7. SCROLL: PROGRESS BAR, NAV, BACK-TO-TOP, TIMELINE
 // ==========================================
-let subtitleText = ""; 
-const typewriterElement = document.getElementById('typewriter');
-let typeIndex = 0;
+const progressBar = $('#scroll-progress');
+const navWrap = $('.nav-wrap');
+const backToTopBtn = $('.back-to-top');
+const timeline = $('.timeline');
+const timelineFill = $('.timeline-fill');
+const timelineItems = $$('.timeline-item');
+let lastScrollY = window.scrollY;
+let scrollTicking = false;
 
-function typeWriter() {
-    if (typeIndex === 0) typewriterElement.innerHTML = ''; 
-    if (typeIndex < subtitleText.length) {
-        typewriterElement.innerHTML += subtitleText.charAt(typeIndex);
-        typeIndex++;
-        setTimeout(typeWriter, 40); 
+function onScrollFrame() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+
+    navWrap.classList.toggle('is-scrolled', y > 20);
+    navWrap.classList.toggle('is-hidden', y > lastScrollY && y > 500);
+    lastScrollY = y;
+
+    backToTopBtn.classList.toggle('is-visible', y > 600);
+
+    // Timeline line fills as you scroll through it; dots light up when passed
+    if (timeline) {
+        const rect = timeline.getBoundingClientRect();
+        const trigger = window.innerHeight * 0.6;
+        const progress = Math.min(Math.max((trigger - rect.top) / rect.height, 0), 1);
+        timelineFill.style.setProperty('--progress', progress.toFixed(3));
+        timelineItems.forEach(item => {
+            item.classList.toggle('lit', item.getBoundingClientRect().top + 40 < trigger);
+        });
     }
-}
 
-// ==========================================
-// 6. SCROLL PROGRESS & BACK TO TOP
-// ==========================================
-let ticking = false;
-const backToTopBtn = document.querySelector('.back-to-top');
+    scrollTicking = false;
+}
 
 window.addEventListener('scroll', () => {
-    if (!ticking) {
-        window.requestAnimationFrame(() => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            document.getElementById("scroll-progress").style.width = scrolled + "%";
-            
-            if (backToTopBtn) {
-                if (window.scrollY > 300) {
-                    backToTopBtn.style.opacity = '1';
-                    backToTopBtn.style.pointerEvents = 'auto';
-                } else {
-                    backToTopBtn.style.opacity = '0';
-                    backToTopBtn.style.pointerEvents = 'none';
-                }
-            }
-            ticking = false;
-        });
-        ticking = true;
+    if (!scrollTicking) {
+        requestAnimationFrame(onScrollFrame);
+        scrollTicking = true;
     }
+}, { passive: true });
+
+// Highlight the nav link of the section in view
+const navLinks = $$('.nav-links a');
+const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+    });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['about', 'projects', 'experience', 'contact'].forEach(id => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
 });
 
 // ==========================================
-// 7. SCROLL REVEAL OBSERVER
+// 8. SCROLL REVEAL (with stagger) + COUNT-UP
 // ==========================================
-const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
-const observer = new IntersectionObserver((entries, observer) => {
+$$('[data-stagger]').forEach(group => {
+    $$(':scope > .reveal', group).forEach((el, i) => el.style.setProperty('--i', i));
+});
+
+const revealObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target); 
+            entry.target.classList.add('in');
+            obs.unobserve(entry.target);
         }
     });
-}, observerOptions);
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+$$('.reveal').forEach(el => revealObserver.observe(el));
 
-// ==========================================
-// 8. LIGHTBOX LOGIC
-// ==========================================
-function openLightbox(src) {
-    const modal = document.getElementById("certModal");
-    modal.style.display = "block";
-    document.getElementById("fullCertImage").src = src;
-    document.body.style.overflow = "hidden";
-}
-function closeLightbox() {
-    const modal = document.getElementById("certModal");
-    modal.style.display = "none";
-    document.body.style.overflow = "auto";
-}
-document.addEventListener('keydown', (e) => { if (e.key === "Escape") closeLightbox(); });
-document.getElementById('certModal').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
-
-// ==========================================
-// 9. PROJECT SLIDER WITH TOUCH SUPPORT
-// ==========================================
-const track = document.getElementById('project-slider');
-const slides = Array.from(track.children);
-const dotsContainer = document.getElementById('slider-dots');
-let slideCurrent = 0; let slideTimer; 
-
-slides.forEach((_, index) => {
-    const dot = document.createElement('div');
-    dot.classList.add('dot');
-    if (index === 0) dot.classList.add('active');
-    dot.dataset.index = index;
-    dotsContainer.appendChild(dot);
-});
-const dotsList = Array.from(dotsContainer.children);
-
-function updateProjSlider() {
-    track.style.transform = `translateX(-${slideCurrent * 100}%)`;
-    dotsList.forEach(dot => dot.classList.remove('active'));
-    dotsList[slideCurrent].classList.add('active');
-}
-
-function startSlider() {
-    slideTimer = setInterval(() => {
-        slideCurrent = (slideCurrent + 1) % slides.length;
-        updateProjSlider();
-    }, 4500); 
-}
-function stopSlider() { clearInterval(slideTimer); }
-
-document.getElementById('slider-next').addEventListener('click', () => {
-    slideCurrent = (slideCurrent + 1) % slides.length;
-    updateProjSlider(); stopSlider(); startSlider();
-});
-document.getElementById('slider-prev').addEventListener('click', () => {
-    slideCurrent = (slideCurrent - 1 + slides.length) % slides.length;
-    updateProjSlider(); stopSlider(); startSlider();
-});
-dotsList.forEach(dot => {
-    dot.addEventListener('click', (e) => {
-        slideCurrent = parseInt(e.target.dataset.index);
-        updateProjSlider(); stopSlider(); startSlider();
-    });
-});
-track.addEventListener('mouseenter', stopSlider);
-track.addEventListener('mouseleave', startSlider);
-
-// Mobile Touch/Swipe Support
-let startX = 0;
-let endX = 0;
-
-track.addEventListener('touchstart', (e) => {
-    startX = e.touches[0].clientX;
-    stopSlider();
-}, { passive: true });
-
-track.addEventListener('touchmove', (e) => {
-    endX = e.touches[0].clientX;
-}, { passive: true });
-
-track.addEventListener('touchend', () => {
-    if (startX > endX + 50) {
-        // Swiped left (Next slide)
-        slideCurrent = (slideCurrent + 1) % slides.length;
-        updateProjSlider();
-    } else if (startX < endX - 50) {
-        // Swiped right (Previous slide)
-        slideCurrent = (slideCurrent - 1 + slides.length) % slides.length;
-        updateProjSlider();
+function countUp(el) {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    if (reduceMotion) {
+        el.textContent = target.toFixed(decimals);
+        return;
     }
-    startSlider();
-});
+    const duration = 1600;
+    const start = performance.now();
+    const step = now => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 4); // easeOutQuart
+        el.textContent = (target * eased).toFixed(decimals);
+        if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+const countObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            countUp(entry.target);
+            obs.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.6 });
+$$('[data-count]').forEach(el => countObserver.observe(el));
 
 // ==========================================
-// INITIALIZATION ON LOAD
+// 9. POINTER EFFECTS (desktop only)
+//    spotlight cards · 3D tilt · magnetic buttons · cursor glow
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-    setLanguage(currentLang);
-    fetchPersonalizedGreeting();
-    startSlider();
-    setTimeout(typeWriter, 500); 
+if (finePointer && !reduceMotion) {
+    // Spotlight: glow follows the cursor inside each card
+    $$('.spotlight').forEach(card => {
+        card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    });
+
+    // 3D tilt on project cards
+    $$('.tilt').forEach(card => {
+        const maxTilt = card.classList.contains('featured') ? 4 : 7;
+        card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.classList.add('is-tilting');
+            card.style.transform = `rotateX(${(-py * maxTilt).toFixed(2)}deg) rotateY(${(px * maxTilt).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+        });
+    });
+
+    // Magnetic buttons
+    $$('.magnetic').forEach(btn => {
+        btn.addEventListener('pointermove', e => {
+            const r = btn.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            btn.style.transform = `translate(${dx * 0.22}px, ${dy * 0.32}px)`;
+        });
+        btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+
+    // Cursor glow with smooth easing
+    const glow = $('.cursor-glow');
+    let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy, glowRunning = false;
+    const glowLoop = () => {
+        gx += (tx - gx) * 0.12;
+        gy += (ty - gy) * 0.12;
+        glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+        if (Math.abs(tx - gx) > 0.5 || Math.abs(ty - gy) > 0.5) {
+            requestAnimationFrame(glowLoop);
+        } else {
+            glowRunning = false;
+        }
+    };
+    window.addEventListener('pointermove', e => {
+        tx = e.clientX;
+        ty = e.clientY;
+        glow.classList.add('is-active');
+        if (!glowRunning) {
+            glowRunning = true;
+            requestAnimationFrame(glowLoop);
+        }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => glow.classList.remove('is-active'));
+}
+
+// ==========================================
+// 10. LIVE LOCAL CLOCK (Ho Chi Minh City)
+// ==========================================
+const clockEl = $('#local-time');
+const clockFmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
 });
+function updateClock() { clockEl.textContent = clockFmt.format(new Date()); }
+updateClock();
+setInterval(updateClock, 1000);
+
+// ==========================================
+// 11. LIGHTBOX
+// ==========================================
+const modal = $('#certModal');
+const modalImg = $('#fullCertImage');
+let lastFocused = null;
+
+function openLightbox(src, alt) {
+    lastFocused = document.activeElement;
+    modalImg.src = src;
+    modalImg.alt = alt || '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('.close-modal', modal).focus();
+}
+
+function closeLightbox() {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+}
+
+$$('.cert-image-container').forEach(btn => {
+    const img = $('img', btn);
+    btn.addEventListener('click', () => openLightbox(img.src, img.alt));
+});
+modal.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+setLanguage(currentLang, 1100); // first run waits for the hero intro
+onScrollFrame();
+fetchPersonalizedGreeting();
+
+// Kick off the hero intro on the next frame so the CSS animation runs
+requestAnimationFrame(() => document.body.classList.add('is-loaded'));

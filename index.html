@@ -4,8 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dinh Gia Thinh | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Dinh Gia Thinh — E-Commerce & Digital Marketing specialist and web developer based in Ho Chi Minh City.">
+    <meta name="theme-color" content="#07090d">
+
+    <!-- Apply saved theme before first paint (prevents a flash of the wrong theme) -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9FC9S234L6"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -16,388 +35,570 @@
     </script>
 </head>
 <body>
-<div class="gemini-argb-bg">
+    <!-- ===== Background layers ===== -->
+    <div class="gemini-argb-bg" aria-hidden="true">
         <div class="glow-orb orb-1"></div>
         <div class="glow-orb orb-2"></div>
         <div class="glow-orb orb-3"></div>
-        <div class="glow-orb orb-4"></div> <div class="glow-orb orb-5"></div> <div class="glow-orb orb-6"></div> </div>
+        <div class="glow-orb orb-4"></div>
+        <div class="glow-orb orb-5"></div>
+        <div class="glow-orb orb-6"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-noise"></div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
 
-    <div id="scroll-progress"></div>
-    <div id="scroll-progress"></div>
-
-    <nav class="navbar">
-        <div class="nav-content">
-            <span class="logo">My Portfolio</span>
-            <div class="nav-links">
-                <button id="lang-toggle" class="toggle-btn" style="margin-right: 15px; font-weight: bold; font-size: 1rem;">VN</button>
-                <button id="theme-toggle" class="toggle-btn"><i class="fas fa-moon"></i></button>
+    <!-- ===== Floating navbar ===== -->
+    <header class="nav-wrap">
+        <nav class="navbar" aria-label="Main">
+            <a href="#top" class="logo" aria-label="Back to top">
+                <span class="logo-mark">GT</span>
+                <span class="logo-text">Gia Thinh</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about" data-i18n="navAbout">About</a></li>
+                <li><a href="#projects" data-i18n="navWork">Work</a></li>
+                <li><a href="#experience" data-i18n="navExp">Experience</a></li>
+                <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="lang-toggle" class="icon-btn lang-btn" type="button">VN</button>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
             </div>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <div class="hero-container reveal">
-            <div class="hero-image-wrapper">
-                <img src="myself.jpg" alt="Dinh Gia Thinh" class="profile-img">
-            </div>
-            <div class="hero-text">
-                <h1>Dinh Gia Thinh</h1>
-                
-                <p id="api-greeting" style="color: var(--text); font-weight: 600; margin-top: 5px; margin-bottom: 5px; font-size: 1.1rem; height: 1.5em;"></p>
-                
-                <p class="subtitle" id="typewriter" data-i18n="subtitle"></p>
-                 <div class="hero-btns">
-                    <a href="https://github.com/ThinkingT1" target="_blank" class="btn primary-btn"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="https://thinking1x.github.io" target="_blank" class="btn secondary-btn" style="border: 2px solid var(--accent);"><i class="fas fa-headphones"></i> Music App</a>
-                    <a href="DINH-GIA-THINH_CV.pdf" target="_blank" class="btn secondary-btn"><i class="fas fa-file-download"></i> <span data-i18n="downloadCv">Download CV</span></a>
-                    <a href="#contact" class="btn secondary-btn" data-i18n="contactMe">Contact Me</a>
-                </div>
-            </div>
-        </div>
+        </nav>
     </header>
 
-    <section class="section reveal" id="about">
-        <div class="content-box">
-            <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
-            <div class="about-layout">
-                <div class="objective-block">
+    <main id="top">
+        <!-- ===== HERO ===== -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <div class="status-pill" data-hero style="--h:0">
+                        <span class="pulse-dot"></span>
+                        <span data-i18n="statusText">Open to new opportunities</span>
+                    </div>
+
+                    <p id="api-greeting" class="greeting" data-hero style="--h:1"></p>
+
+                    <h1 class="hero-title">
+                        <span class="line"><span class="line-inner" data-i18n="heroHi">Hi, I'm</span></span>
+                        <span class="line"><span class="line-inner gradient-text">Dinh Gia Thinh</span></span>
+                    </h1>
+
+                    <p class="hero-role" data-hero style="--h:3">
+                        <span class="role-prompt">~/</span>
+                        <span id="typewriter"></span><span class="caret" aria-hidden="true"></span>
+                    </p>
+
+                    <p class="hero-lede" data-hero style="--h:4" data-i18n="heroLede">I work where code meets consumer psychology — building web products and data-driven marketing for the social commerce era.</p>
+
+                    <div class="hero-btns" data-hero style="--h:5">
+                        <a href="#contact" class="btn btn-primary magnetic">
+                            <span data-i18n="contactMe">Contact Me</span> <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="DINH-GIA-THINH_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                            <i class="fas fa-file-download"></i> <span data-i18n="downloadCv">Download CV</span>
+                        </a>
+                        <a href="https://thinking1x.github.io" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                            <i class="fas fa-headphones"></i> <span data-i18n="musicApp">Music App</span>
+                        </a>
+                        <a href="https://github.com/ThinkingT1" target="_blank" rel="noopener" class="btn btn-icon magnetic" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual" data-hero style="--h:2">
+                    <div class="avatar">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-frame">
+                            <img src="myself.jpg" alt="Dinh Gia Thinh" class="avatar-img" width="340" height="340">
+                        </div>
+                        <span class="float-chip chip-a"><i class="fas fa-language"></i> IELTS 7.0</span>
+                        <span class="float-chip chip-b"><i class="fas fa-torii-gate"></i> JLPT N4</span>
+                        <span class="float-chip chip-c"><i class="fas fa-graduation-cap"></i> UIT · VNU-HCM</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-cue" data-hero style="--h:6">
+                <span class="mouse"><span class="wheel"></span></span>
+                <span data-i18n="scrollCue">Scroll</span>
+            </a>
+        </section>
+
+        <!-- ===== Tech marquee ===== -->
+        <div class="marquee" aria-label="Tools and technologies">
+            <div class="marquee-track">
+                <ul class="marquee-group">
+                    <li><i class="fab fa-js"></i> JavaScript</li>
+                    <li><i class="fas fa-mobile-alt"></i> Flutter</li>
+                    <li><i class="fas fa-fire"></i> Firebase</li>
+                    <li><i class="fab fa-wordpress"></i> WordPress</li>
+                    <li><i class="fab fa-python"></i> Python</li>
+                    <li><i class="fab fa-html5"></i> HTML</li>
+                    <li><i class="fab fa-css3-alt"></i> CSS</li>
+                    <li><i class="fab fa-php"></i> PHP</li>
+                    <li><i class="fas fa-chart-pie"></i> GA4</li>
+                    <li><i class="fas fa-chart-bar"></i> Looker Studio</li>
+                    <li><i class="fas fa-search"></i> Technical SEO</li>
+                    <li><i class="fab fa-cloudflare"></i> Cloudflare</li>
+                    <li><i class="fas fa-server"></i> Appwrite</li>
+                    <li><i class="fab fa-tiktok"></i> TikTok</li>
+                    <li><i class="fas fa-video"></i> CapCut</li>
+                </ul>
+                <ul class="marquee-group" aria-hidden="true">
+                    <li><i class="fab fa-js"></i> JavaScript</li>
+                    <li><i class="fas fa-mobile-alt"></i> Flutter</li>
+                    <li><i class="fas fa-fire"></i> Firebase</li>
+                    <li><i class="fab fa-wordpress"></i> WordPress</li>
+                    <li><i class="fab fa-python"></i> Python</li>
+                    <li><i class="fab fa-html5"></i> HTML</li>
+                    <li><i class="fab fa-css3-alt"></i> CSS</li>
+                    <li><i class="fab fa-php"></i> PHP</li>
+                    <li><i class="fas fa-chart-pie"></i> GA4</li>
+                    <li><i class="fas fa-chart-bar"></i> Looker Studio</li>
+                    <li><i class="fas fa-search"></i> Technical SEO</li>
+                    <li><i class="fab fa-cloudflare"></i> Cloudflare</li>
+                    <li><i class="fas fa-server"></i> Appwrite</li>
+                    <li><i class="fab fa-tiktok"></i> TikTok</li>
+                    <li><i class="fas fa-video"></i> CapCut</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== 01 ABOUT (bento) ===== -->
+        <section class="section" id="about">
+            <div class="section-head reveal">
+                <span class="eyebrow">01 <span class="eyebrow-line"></span> <span data-i18n="navAbout">About</span></span>
+                <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
+            </div>
+
+            <div class="bento" data-stagger>
+                <article class="tile tile-about spotlight reveal">
+                    <div class="tile-icon"><i class="fas fa-bullseye"></i></div>
                     <h3 data-i18n="objTitle">Objectives</h3>
                     <p data-i18n="objText">Being a senior student majoring in E-Commerce at UIT-VNU, I've developed a strong interest in the psychological side of digital platforms. After spending time building practical projects with Flutter and Firebase, I realized I want to move beyond just technical execution to understand the "why" behind user actions. I am particularly interested in exploring influencer marketing and social commerce.</p>
-                    
-                    <h3 class="research-title" data-i18n="focusTitle">Professional Focus</h3>
+                    <h3 class="mt" data-i18n="focusTitle">Professional Focus</h3>
                     <p data-i18n="focusText">Building on my technical background, my professional focus lies at the intersection of digital marketing, consumer psychology, and business strategy. I am eager to explore how data-driven marketing, influencer dynamics, and emerging social commerce trends impact consumer decision-making and drive sustainable business growth.</p>
-                </div>
-                
-                <div class="traits-block">
+                </article>
+
+                <article class="tile tile-location spotlight reveal">
+                    <div class="radar" aria-hidden="true"><span></span><span></span><i class="fas fa-map-marker-alt"></i></div>
+                    <p class="tile-label" data-i18n="basedIn">Based in</p>
+                    <p class="tile-big" data-i18n="cityName">Ho Chi Minh City, Vietnam</p>
+                    <p class="tile-meta"><i class="far fa-clock"></i> <span id="local-time">--:--:--</span> <span class="muted">GMT+7</span></p>
+                </article>
+
+                <article class="tile tile-fun reveal">
+                    <span class="fun-emoji" aria-hidden="true">:3</span>
+                    <p><strong data-i18n="funFactTag">Fun Fact:</strong> <span data-i18n="funFactText">I use a lot of emojis in my daily texting :3</span></p>
+                </article>
+
+                <article class="tile tile-stats spotlight reveal">
+                    <div class="stat">
+                        <span class="stat-num"><span data-count="5">0</span></span>
+                        <span class="stat-label" data-i18n="statProjects">Featured projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num"><span data-count="60">0</span>+</span>
+                        <span class="stat-label" data-i18n="statVideos">Short-form videos produced</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num"><span data-count="7" data-decimals="1">0</span></span>
+                        <span class="stat-label" data-i18n="statIelts">IELTS band score</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num"><span data-count="3">0</span></span>
+                        <span class="stat-label" data-i18n="statLangs">Languages spoken</span>
+                    </div>
+                </article>
+
+                <article class="tile tile-edu spotlight reveal" id="education">
+                    <div class="tile-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 data-i18n="eduTitle">Education</h3>
+                    <div class="edu-list">
+                        <div class="edu-item">
+                            <div class="edu-top">
+                                <h4 data-i18n="uniDegree">B.S. in E-Commerce & Information Systems</h4>
+                                <span class="date-badge">2022 – 2026</span>
+                            </div>
+                            <p class="company" data-i18n="uniName">University of Information Technology (UIT) - VNU HCMC</p>
+                            <p class="gpa-text"><strong data-i18n="gpaTag">GPA:</strong> 2.912/4.0 (7.28/10)</p>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-top">
+                                <h4 data-i18n="hsDegree">High School Diploma</h4>
+                                <span class="date-badge">2019 – 2022</span>
+                            </div>
+                            <p class="company">Nguyen Huu Huan Specialized High School</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tile tile-hobbies reveal">
                     <h3 data-i18n="hobbiesTitle">Interests & Hobbies</h3>
-                    
                     <div class="interests-grid">
                         <div class="interest-card">
-                            <img src="aftereffect.jpg" alt="Video Editing" class="interest-img">
+                            <img src="aftereffect.jpg" alt="Video Editing" class="interest-img" loading="lazy" decoding="async">
                             <div class="interest-info">
                                 <i class="fas fa-video"></i>
                                 <span data-i18n="hobby1">Video Editing (CapCut, Picsart)</span>
                             </div>
                         </div>
-                        
                         <div class="interest-card">
-                            <img src="league.jpg" alt="MOBA Games" class="interest-img">
+                            <img src="league.jpg" alt="MOBA Games" class="interest-img" loading="lazy" decoding="async">
                             <div class="interest-info">
                                 <i class="fas fa-gamepad"></i>
                                 <span data-i18n="hobby2">MOBA Enthusiast</span>
                             </div>
                         </div>
-
                         <div class="interest-card">
-                            <img src="onepiece.jpg" alt="Anime and Manga" class="interest-img">
+                            <img src="onepiece.jpg" alt="Anime and Manga" class="interest-img" loading="lazy" decoding="async">
                             <div class="interest-info">
                                 <i class="fas fa-book-open"></i>
                                 <span data-i18n="hobby3">Anime & Manga</span>
                             </div>
                         </div>
-
                         <div class="interest-card">
-                            <img src="marketing.jpg" alt="Marketing" class="interest-img">
+                            <img src="marketing.jpg" alt="Marketing" class="interest-img" loading="lazy" decoding="async">
                             <div class="interest-info">
                                 <i class="fas fa-chart-line"></i>
                                 <span data-i18n="hobby4">Digital Strategy</span>
                             </div>
                         </div>
                     </div>
-
-                    <div class="highlight-trait">
-                        <span><strong data-i18n="funFactTag">Fun Fact:</strong> <span data-i18n="funFactText">I use a lot of emojis in my daily texting :3</span></span>
-                    </div>
-                </div>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="section reveal" id="education">
-        <div class="content-box">
-            <h2 class="section-title" data-i18n="eduTitle">Education</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3 data-i18n="uniDegree">B.S. in E-Commerce & Information Systems</h3>
-                        <div class="exp-company-row">
-                            <p class="company" data-i18n="uniName">University of Information Technology (UIT) - VNU HCMC</p>
-                            <span class="date-badge">2022 - 2026</span>
-                        </div>
-                        <p class="gpa-text"><strong data-i18n="gpaTag">GPA:</strong> 2.912/4.0 (7.28/10)</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3 data-i18n="hsDegree">High School Diploma</h3>
-                        <div class="exp-company-row">
-                            <p class="company">Nguyen Huu Huan Specialized High School</p>
-                            <span class="date-badge">2019 - 2022</span>
-                        </div>
-                    </div>
-                </div>
+        <!-- ===== 02 SKILLS & CERTIFICATIONS ===== -->
+        <section class="section" id="skills">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 <span class="eyebrow-line"></span> <span data-i18n="toolkitEyebrow">Toolkit</span></span>
+                <h2 class="section-title" data-i18n="skillsTitle">Skills & Expertise</h2>
             </div>
-        </div>
-    </section>
 
-    <section class="section reveal">
-        <div class="content-box">
-            <h2 class="section-title" data-i18n="skillsTitle">Skills & Expertise</h2>
-            <div class="knowledge-grid">
-                <div class="k-item">
+            <div class="skills-grid" data-stagger>
+                <article class="tile skill-card spotlight reveal">
+                    <div class="tile-icon"><i class="fas fa-bullhorn"></i></div>
                     <h3>Digital Marketing</h3>
-                    <p>Technical SEO, GA4, Looker Studio, Netnography</p>
-                </div>
-                <div class="k-item">
+                    <ul class="chips">
+                        <li>Technical SEO</li><li>GA4</li><li>Looker Studio</li><li>Netnography</li>
+                    </ul>
+                </article>
+                <article class="tile skill-card spotlight reveal">
+                    <div class="tile-icon"><i class="fas fa-code"></i></div>
                     <h3 data-i18n="skillDev">Development</h3>
-                    <p>Flutter, Firebase, WordPress, Python, HTML, CSS, Javascript, PHP</p>
-                </div>
-                <div class="k-item">
+                    <ul class="chips">
+                        <li>Flutter</li><li>Firebase</li><li>WordPress</li><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
+                    </ul>
+                </article>
+                <article class="tile skill-card spotlight reveal">
+                    <div class="tile-icon"><i class="fas fa-shopping-cart"></i></div>
                     <h3 data-i18n="skillEcom">E-Commerce</h3>
-                    <p data-i18n="skillEcomText">Website Architecture, Social Commerce, Marketing Strategy</p>
-                </div>
-                <div class="k-item">
+                    <ul class="chips">
+                        <li data-i18n="chipArch">Website Architecture</li><li>Social Commerce</li><li data-i18n="chipMkt">Marketing Strategy</li>
+                    </ul>
+                </article>
+                <article class="tile skill-card spotlight reveal">
+                    <div class="tile-icon"><i class="fas fa-users"></i></div>
                     <h3 data-i18n="skillSoft">Soft Skills</h3>
-                    <p data-i18n="skillSoftText">Team Collaboration, Decision-Making</p>
-                </div>
+                    <ul class="chips">
+                        <li data-i18n="chipTeam">Team Collaboration</li><li data-i18n="chipDecision">Decision-Making</li>
+                    </ul>
+                </article>
             </div>
 
-            <div style="margin-top: 40px; padding: 25px; background: rgba(88, 166, 255, 0.05); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px;">
-                <h3 data-i18n="currencyTitle" style="margin-top: 0; color: var(--accent);"><i class="fas fa-exchange-alt"></i> Live Currency Converter</h3>
-                <p data-i18n="currencyDesc" style="font-size: 0.95rem; opacity: 0.8; margin-bottom: 20px;">A real-time E-Commerce utility fetching live exchange rates via API.</p>
-                
-                <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
-                    <input type="number" id="currency-amount" value="1" min="1" style="width: 80px; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: var(--bg); color: var(--text); font-size: 1rem; outline: none;">
-                    
-                    <select id="currency-base" style="padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: var(--bg); color: var(--text); font-size: 1rem; outline: none; cursor: pointer;">
-                        <option value="USD">USD ($)</option>
-                        <option value="EUR">EUR (€)</option>
-                        <option value="JPY">JPY (¥)</option>
-                        <option value="AUD">AUD ($)</option>
-                    </select>
-                    
-                    <span style="font-weight: bold; color: var(--accent);">to</span>
-                    
-                    <select id="currency-target" style="padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: var(--bg); color: var(--text); font-size: 1rem; outline: none; cursor: pointer;">
-                        <option value="VND" selected>VND (₫)</option>
-                        <option value="USD">USD ($)</option>
-                        <option value="EUR">EUR (€)</option>
-                        <option value="JPY">JPY (¥)</option>
-                    </select>
-                    
-                    <button id="convert-btn" class="btn primary-btn" style="margin: 0; padding: 10px 20px;" data-i18n="convertBtn">Convert</button>
-                </div>
-                
-                <div style="margin-top: 20px; font-size: 1.5rem; font-weight: bold; color: var(--text-bright);">
-                    <span id="currency-result">---</span>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section class="section reveal">
-        <div class="content-box">
-            <h2 class="section-title" data-i18n="certTitle">Certifications</h2>
-            <div class="cert-gallery">
-                <div class="cert-card">
-                    <div class="cert-badge">
-                        <i class="fas fa-language"></i>
-                        <span>IELTS 7.0</span>
+            <h3 class="sub-title reveal" data-i18n="certTitle">Certifications</h3>
+            <div class="cert-gallery" data-stagger>
+                <article class="tile cert-card spotlight reveal">
+                    <div class="cert-top">
+                        <span class="cert-badge"><i class="fas fa-language"></i> IELTS 7.0</span>
+                        <i class="fas fa-expand cert-expand" aria-hidden="true"></i>
                     </div>
-                    <div class="cert-image-container">
-                        <img src="IELTS.png" alt="IELTS Certificate" class="cert-doc" onclick="openLightbox(this.src)">
-                    </div>
+                    <button type="button" class="cert-image-container" aria-label="View IELTS certificate">
+                        <img src="IELTS.png" alt="IELTS Certificate" class="cert-doc" loading="lazy" decoding="async">
+                    </button>
                     <div class="cert-info">
-                        <h3 data-i18n="certEng">English Proficiency</h3>
-                        <p>International English Language Testing System </p>
+                        <h4 data-i18n="certEng">English Proficiency</h4>
+                        <p>International English Language Testing System</p>
                     </div>
-                </div>
-
-                <div class="cert-card">
-                    <div class="cert-badge ja">
-                        <i class="fas fa-torii-gate"></i>
-                        <span>JLPT N4</span>
+                </article>
+                <article class="tile cert-card spotlight reveal">
+                    <div class="cert-top">
+                        <span class="cert-badge ja"><i class="fas fa-torii-gate"></i> JLPT N4</span>
+                        <i class="fas fa-expand cert-expand" aria-hidden="true"></i>
                     </div>
-                    <div class="cert-image-container">
-                        <img src="JLPT.jpg" alt="JLPT N4 Certificate" class="cert-doc" onclick="openLightbox(this.src)">
-                    </div>
+                    <button type="button" class="cert-image-container" aria-label="View JLPT N4 certificate">
+                        <img src="JLPT.jpg" alt="JLPT N4 Certificate" class="cert-doc" loading="lazy" decoding="async">
+                    </button>
                     <div class="cert-info">
-                        <h3 data-i18n="certJap">Japanese Proficiency</h3>
-                        <p>Japanese Language Proficiency Test </p>
+                        <h4 data-i18n="certJap">Japanese Proficiency</h4>
+                        <p>Japanese Language Proficiency Test</p>
                     </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== 03 PROJECTS ===== -->
+        <section class="section" id="projects">
+            <div class="section-head reveal">
+                <span class="eyebrow">03 <span class="eyebrow-line"></span> <span data-i18n="navWork">Work</span></span>
+                <h2 class="section-title" data-i18n="projTitle">Featured Projects</h2>
+            </div>
+
+            <div class="projects-grid" data-stagger>
+                <article class="tile project-card featured spotlight tilt reveal">
+                    <div class="project-top">
+                        <div class="tile-icon"><i class="fas fa-headphones"></i></div>
+                        <span class="featured-tag" data-i18n="featuredTag">Featured</span>
+                        <span class="project-num">/01</span>
+                    </div>
+                    <h3 data-i18n="proj4Title">Custom Music Streaming Web</h3>
+                    <p data-i18n="proj4Text">Developed a responsive web-based music player and server. Integrated Cloudflare R2 for media storage, Appwrite for secure backend data fetching, and the iTunes API for dynamic album artwork retrieval.</p>
+                    <ul class="chips mono">
+                        <li>Vanilla JS</li><li>Cloudflare R2</li><li>Appwrite</li><li>iTunes API</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/ThinkingT1/Thinking1x.github.io" target="_blank" rel="noopener"><i class="fab fa-github"></i> <span data-i18n="viewRepo">Repository</span></a>
+                        <a href="https://thinking1x.github.io" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> <span data-i18n="liveSite">Live Site</span></a>
+                    </div>
+                </article>
+
+                <article class="tile project-card spotlight tilt reveal">
+                    <div class="project-top">
+                        <div class="tile-icon"><i class="fas fa-chess-knight"></i></div>
+                        <span class="project-num">/02</span>
+                    </div>
+                    <h3 data-i18n="proj5Title">Terminal Chess (Multiplayer)</h3>
+                    <p data-i18n="proj5Text">Engineered a real-time multiplayer chess platform with a terminal-themed UI. Leveraged Appwrite for live game state synchronization and matchmaking, alongside chess.js for robust move validation and custom HUD tracking.</p>
+                    <ul class="chips mono">
+                        <li>Appwrite</li><li>Chess.js</li><li>Vanilla JS</li><li>CSS</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/ThinkingT1" target="_blank" rel="noopener"><i class="fab fa-github"></i> <span data-i18n="viewRepo">Repository</span></a>
+                        <a href="https://thinking1x.github.io/chess" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> <span data-i18n="liveSite">Live Site</span></a>
+                    </div>
+                </article>
+
+                <article class="tile project-card spotlight tilt reveal">
+                    <div class="project-top">
+                        <div class="tile-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <span class="project-num">/03</span>
+                    </div>
+                    <h3 data-i18n="proj3Title">E-Commerce Mobile App</h3>
+                    <p data-i18n="proj3Text">Developed a cross-platform mobile application with full e-commerce functionality. Implemented features like product browsing, state management, shopping cart, and secure user authentication.</p>
+                    <ul class="chips mono">
+                        <li>Flutter</li><li>Firebase</li><li>Dart</li>
+                    </ul>
+                </article>
+
+                <article class="tile project-card spotlight tilt reveal">
+                    <div class="project-top">
+                        <div class="tile-icon"><i class="fab fa-wordpress"></i></div>
+                        <span class="project-num">/04</span>
+                    </div>
+                    <h3 data-i18n="proj1Title">Sunshade E-Commerce Website</h3>
+                    <p data-i18n="proj1Text">Acted as the Website Front-End Developer and led Keyword Planning for a team of 6. Created the website and optimized the search engine utilizing Google Search Console, Google Analytics 4, Google Keyword Planner, and Google Looker Studio.</p>
+                    <ul class="chips mono">
+                        <li>WordPress</li><li>GA4</li><li>Looker Studio</li><li>GSC</li>
+                    </ul>
+                </article>
+
+                <article class="tile project-card spotlight tilt reveal">
+                    <div class="project-top">
+                        <div class="tile-icon"><i class="fab fa-tiktok"></i></div>
+                        <span class="project-num">/05</span>
+                    </div>
+                    <h3 data-i18n="proj2Title">Social Commerce via TikTok Live</h3>
+                    <p data-i18n="proj2Text">Created and managed TikTok content for social commerce, analyzing the performance of each video and optimizing content strategy based on data insights and user engagement.</p>
+                    <ul class="chips mono">
+                        <li>TikTok Content Library</li><li>CapCut</li><li>Facebook</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- Music Player CTA -->
+            <div class="music-cta reveal" id="music-player-cta">
+                <div class="music-cta-inner">
+                    <div class="eq" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="music-cta-copy">
+                        <h2 data-i18n="musicWebTitle">Experience My Music Web App</h2>
+                        <p data-i18n="musicWebDesc">Want to see my code in action? Check out my custom-built music streaming platform powered by Cloudflare R2, Appwrite, and the iTunes API.</p>
+                    </div>
+                    <a href="https://thinking1x.github.io" target="_blank" rel="noopener" class="btn btn-primary btn-lg magnetic">
+                        <i class="fas fa-play"></i> <span data-i18n="launchPlayer">Launch Music Player</span>
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="section reveal" id="projects">
-        <div class="content-box">
-            <h2 class="section-title" data-i18n="projTitle">Featured Projects</h2>
-            <div class="slider-container">
-                <div class="slider-track" id="project-slider">
-                    <div class="slide">
-                        <div class="project-card">
-                            <h3 data-i18n="proj4Title">Custom Music Streaming Web</h3>
-                            <p class="tech-stack">Vanilla JS | Cloudflare R2 | Appwrite | iTunes API</p>
-                            <p data-i18n="proj4Text">Developed a responsive web-based music player and server. Integrated Cloudflare R2 for media storage, Appwrite for secure backend data fetching, and the iTunes API for dynamic album artwork retrieval.</p>
-                            <div style="margin-top: 15px; display: flex; gap: 15px; align-items: center;">
-                                <a href="https://github.com/ThinkingT1/Thinking1x.github.io" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: bold; font-size: 0.9rem;"><i class="fab fa-github"></i> View Repository</a>
-                                <a href="https://thinking1x.github.io" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: bold; font-size: 0.9rem;"><i class="fas fa-external-link-alt"></i> Live Site</a>
+        <!-- ===== 04 EXPERIENCE ===== -->
+        <section class="section" id="experience">
+            <div class="section-head reveal">
+                <span class="eyebrow">04 <span class="eyebrow-line"></span> <span data-i18n="navExp">Experience</span></span>
+                <h2 class="section-title" data-i18n="expTitle">Working Experience</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-track" aria-hidden="true"><div class="timeline-fill"></div></div>
+
+                <article class="timeline-item reveal">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="tile experience-card spotlight">
+                        <div class="exp-header">
+                            <div>
+                                <h3 data-i18n="job2Title">Customer Service Advisor (Expedia Flights & Activities)</h3>
+                                <p class="company">Concentrix, Ho Chi Minh City</p>
                             </div>
+                            <span class="date-badge live"><span class="pulse-dot small"></span> April 2026 – Present</span>
                         </div>
+                        <ul class="exp-details">
+                            <li><strong data-i18n="job2Task1Tag">Tech Stack:</strong> <span data-i18n="job2Task1Text">Amadeus GDS, Expedia CRM, Omnichannel Support Platforms, Proprietary Knowledge Bases.</span></li>
+                            <li><strong data-i18n="job2Task2Tag">Flight Operations & Logistics:</strong> <span data-i18n="job2Task2Text">Navigated the Amadeus GDS and Expedia systems to execute precise flight ticketing, manage dynamic vendor inventory, and rapidly resolve high-stress international travel disruptions (IRROPS).</span></li>
+                            <li><strong data-i18n="job2Task3Tag">Performance & SLA Management:</strong> <span data-i18n="job2Task3Text">Consistently achieved strict BPO performance metrics including CSAT, First Contact Resolution (FCR), and Average Handle Time (AHT) while maintaining meticulous policy adherence to prevent airline financial penalties (ADMs).</span></li>
+                            <li><strong data-i18n="job2Task4Tag">Consumer Behavior & CRM:</strong> <span data-i18n="job2Task4Text">Acted as a frontline mediator for global travel disputes, observing real-time customer friction points in the digital booking journey to analyze digital trust, user experience (UX), and platform abandonment.</span></li>
+                        </ul>
                     </div>
-                    <div class="slide">
-                        <div class="project-card">
-                            <h3 data-i18n="proj5Title">Terminal Chess (Multiplayer)</h3>
-                            <p class="tech-stack">Appwrite | Chess.js | Vanilla JS | CSS</p>
-                            <p data-i18n="proj5Text">Engineered a real-time multiplayer chess platform with a terminal-themed UI. Leveraged Appwrite for live game state synchronization and matchmaking, alongside chess.js for robust move validation and custom HUD tracking.</p>
-                            <div style="margin-top: 15px;">
-                                <a href="https://github.com/ThinkingT1" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: bold; font-size: 0.9rem;"><i class="fab fa-github"></i> View Repository</a>
-                                 <a href="https://thinking1x.github.io/chess" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: bold; font-size: 0.9rem;"><i class="fas fa-external-link-alt"></i> Live Site</a>
+                </article>
+
+                <article class="timeline-item reveal">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="tile experience-card spotlight">
+                        <div class="exp-header">
+                            <div>
+                                <h3 data-i18n="jobTitle">Technical Marketing & Web Operations Lead (Intern)</h3>
+                                <p class="company">FuturePharm Joint Stock Company
+                                    <a href="https://futurepharm.vn" target="_blank" rel="noopener" class="company-link">futurepharm.vn <i class="fas fa-arrow-right"></i></a>
+                                </p>
                             </div>
+                            <span class="date-badge">Sept 2025 – Nov 2025</span>
                         </div>
+                        <ul class="exp-details">
+                            <li><strong data-i18n="jobTask1Tag">System Administration:</strong> <span data-i18n="jobTask1Text">Created and managed a website using FastPanel, Cloudflare, and WordPress from scratch.</span></li>
+                            <li><strong data-i18n="jobTask2Tag">Performance & SEO:</strong> <span data-i18n="jobTask2Text">Engineered site structures and server-side caching to ensure optimal load speeds and search visibility.</span></li>
+                            <li><strong data-i18n="jobTask3Tag">Content Strategy:</strong> <span data-i18n="jobTask3Text">Executed a short-form video strategy (60+ assets) on TikTok for ads to increase brand recognition and engagement.</span></li>
+                        </ul>
                     </div>
-                    <div class="slide">
-                        <div class="project-card">
-                            <h3 data-i18n="proj3Title">E-Commerce Mobile App</h3>
-                            <p class="tech-stack">Flutter | Firebase | Dart</p>
-                            <p data-i18n="proj3Text">Developed a cross-platform mobile application with full e-commerce functionality. Implemented features like product browsing, state management, shopping cart, and secure user authentication.</p>
-                        </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== 05 PLAYGROUND (live tools + analytics) ===== -->
+        <section class="section" id="playground">
+            <div class="section-head reveal">
+                <span class="eyebrow">05 <span class="eyebrow-line"></span> <span data-i18n="playEyebrow">Playground</span></span>
+                <h2 class="section-title" data-i18n="playTitle">Live Tools & Data</h2>
+            </div>
+
+            <div class="play-grid" data-stagger>
+                <article class="tile converter spotlight reveal">
+                    <h3 data-i18n="currencyTitle"><i class="fas fa-exchange-alt"></i> Live Currency Converter</h3>
+                    <p class="muted" data-i18n="currencyDesc">A real-time E-Commerce utility fetching live exchange rates via API.</p>
+
+                    <div class="converter-row">
+                        <input type="number" id="currency-amount" value="1" min="1" class="field field-amount" aria-label="Amount">
+                        <select id="currency-base" class="field" aria-label="From currency">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="JPY">JPY (¥)</option>
+                            <option value="AUD">AUD ($)</option>
+                        </select>
+                        <span class="converter-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                        <select id="currency-target" class="field" aria-label="To currency">
+                            <option value="VND" selected>VND (₫)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="JPY">JPY (¥)</option>
+                        </select>
+                        <button id="convert-btn" class="btn btn-primary" type="button" data-i18n="convertBtn">Convert</button>
                     </div>
-                    <div class="slide">
-                        <div class="project-card">
-                            <h3 data-i18n="proj1Title">Sunshade E-Commerce Website</h3>
-                            <p class="tech-stack">WordPress | GA4 | Looker Studio | GSC</p>
-                            <p data-i18n="proj1Text">Acted as the Website Front-End Developer and led Keyword Planning for a team of 6. Created the website and optimized the search engine utilizing Google Search Console, Google Analytics 4, Google Keyword Planner, and Google Looker Studio.</p>
-                        </div>
+
+                    <div class="converter-result" aria-live="polite">
+                        <span id="currency-result">---</span>
                     </div>
-                    <div class="slide">
-                        <div class="project-card">
-                            <h3 data-i18n="proj2Title">Social Commerce via TikTok Live</h3>
-                            <p class="tech-stack">TikTok Content Library | CapCut | Facebook</p>
-                            <p data-i18n="proj2Text">Created and managed TikTok content for social commerce, analyzing the performance of each video and optimizing content strategy based on data insights and user engagement.</p>
-                        </div>
-                        
+                </article>
+
+                <article class="tile analytics reveal" id="analytics">
+                    <div class="analytics-head">
+                        <h3><span class="pulse-dot small"></span> <span data-i18n="analyticsTitle">Live Portfolio Analytics</span></h3>
+                        <p class="muted" data-i18n="analyticsDesc">Transparency is key in data-driven marketing. Here is the live, real-time traffic data for this exact portfolio, pulled securely from GA4 via Looker Studio.</p>
+                    </div>
+                    <div class="analytics-frame">
+                        <iframe width="100%" height="100%" src="https://lookerstudio.google.com/embed/reporting/2c5acde8-3e65-4a7a-9176-c14a27e3525d/page/JMEuF?hl=en" frameborder="0" style="border:0" allowfullscreen loading="lazy" title="Live portfolio analytics" sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== 06 CONTACT ===== -->
+        <section class="section" id="contact">
+            <div class="contact-grid">
+                <div class="contact-copy reveal">
+                    <span class="eyebrow">06 <span class="eyebrow-line"></span> <span data-i18n="contactSectionTitle">Get In Touch</span></span>
+                    <h2 class="contact-headline" data-i18n="contactHeadline">Let's build something <span class="gradient-text">together.</span></h2>
+                    <p class="muted" data-i18n="contactSectionDesc">Whether you have a question, a project proposal, or just want to say hi, I'll try my best to get back to you!</p>
+                    <div class="contact-links">
+                        <a href="https://www.linkedin.com/in/%C4%91inh-gia-th%E1%BB%8Bnh-277732314/" target="_blank" rel="noopener" class="contact-link">
+                            <i class="fab fa-linkedin"></i> LinkedIn <i class="fas fa-arrow-right arrow"></i>
+                        </a>
+                        <a href="https://github.com/ThinkingT1" target="_blank" rel="noopener" class="contact-link">
+                            <i class="fab fa-github"></i> GitHub <i class="fas fa-arrow-right arrow"></i>
+                        </a>
+                        <a href="DINH-GIA-THINH_CV.pdf" target="_blank" rel="noopener" class="contact-link">
+                            <i class="fas fa-file-download"></i> <span data-i18n="downloadCv">Download CV</span> <i class="fas fa-arrow-right arrow"></i>
+                        </a>
                     </div>
                 </div>
-                <button class="slider-btn prev" id="slider-prev"><i class="fas fa-chevron-left"></i></button>
-                <button class="slider-btn next" id="slider-next"><i class="fas fa-chevron-right"></i></button>
-            </div>
-            <div class="slider-dots" id="slider-dots"></div>
-        </div>
-    </section>
-    <!-- Music Player Redirect Section -->
-    <section class="section reveal" id="music-player-cta">
-        <div class="content-box" style="text-align: center; background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(22, 27, 34, 0.8) 100%); border: 1px solid rgba(88, 166, 255, 0.3); border-radius: 12px; padding: 40px 20px;">
-            <i class="fas fa-headphones-alt" style="font-size: 3rem; color: var(--accent); margin-bottom: 15px;"></i>
-            <h2 data-i18n="musicWebTitle" style="font-size: 2rem; margin-bottom: 10px; color: var(--text-bright);">Experience My Music Web App</h2>
-            <p data-i18n="musicWebDesc" style="color: var(--text); opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                Want to see my code in action? Check out my custom-built music streaming platform powered by Cloudflare R2, Appwrite, and the iTunes API.
-            </p>
-            
-            <a href="https://thinking1x.github.io" target="_blank" class="btn primary-btn" style="padding: 15px 35px; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 0 15px rgba(88, 166, 255, 0.4);">
-                <i class="fas fa-play"></i> Launch Music Player
-            </a>
-        </div>
-    </section>
 
-    <div id="certModal" class="modal" onclick="closeLightbox()">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="fullCertImage">
+                <form action="https://formspree.io/f/xykbblpy" method="POST" class="tile contact-form spotlight reveal">
+                    <div class="form-row">
+                        <label class="float-field">
+                            <input type="text" name="name" required class="form-input" placeholder="Your Name" data-i18n-placeholder="formName">
+                        </label>
+                        <label class="float-field">
+                            <input type="email" name="email" required class="form-input" placeholder="Your Email Address" data-i18n-placeholder="formEmail">
+                        </label>
+                    </div>
+                    <label class="float-field">
+                        <textarea name="message" rows="5" required class="form-input" placeholder="How can I help you?" data-i18n-placeholder="formMessage"></textarea>
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block magnetic">
+                        <span data-i18n="formSubmit">Send Message</span> <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Lightbox ===== -->
+    <div id="certModal" class="modal" role="dialog" aria-modal="true" aria-label="Certificate preview">
+        <button type="button" class="close-modal" aria-label="Close">&times;</button>
+        <img class="modal-content" id="fullCertImage" alt="">
     </div>
 
-    <section class="section reveal">
-        <div class="content-box">
-            <h2 class="section-title" data-i18n="expTitle">Working Experience</h2>
-            
-            <!-- Concentrix Experience (Newly Added) -->
-            <div class="experience-card" style="margin-bottom: 30px;">
-                <div class="exp-header">
-                    <div class="exp-title-block">
-                        <h3 data-i18n="job2Title">Customer Service Advisor (Expedia Flights & Activities)</h3>
-                        <div class="exp-company-row">
-                            <p class="company">Concentrix, Ho Chi Minh City</p>
-                        </div>
-                    </div>
-                    <span class="date-badge">April 2026 – Present</span>
-                </div>
-                <ul class="exp-details">
-                    <li><strong data-i18n="job2Task1Tag">Tech Stack:</strong> <span data-i18n="job2Task1Text">Amadeus GDS, Expedia CRM, Omnichannel Support Platforms, Proprietary Knowledge Bases.</span></li>
-                    <li><strong data-i18n="job2Task2Tag">Flight Operations & Logistics:</strong> <span data-i18n="job2Task2Text">Navigated the Amadeus GDS and Expedia systems to execute precise flight ticketing, manage dynamic vendor inventory, and rapidly resolve high-stress international travel disruptions (IRROPS).</span></li>
-                    <li><strong data-i18n="job2Task3Tag">Performance & SLA Management:</strong> <span data-i18n="job2Task3Text">Consistently achieved strict BPO performance metrics including CSAT, First Contact Resolution (FCR), and Average Handle Time (AHT) while maintaining meticulous policy adherence to prevent airline financial penalties (ADMs).</span></li>
-                    <li><strong data-i18n="job2Task4Tag">Consumer Behavior & CRM:</strong> <span data-i18n="job2Task4Text">Acted as a frontline mediator for global travel disputes, observing real-time customer friction points in the digital booking journey to analyze digital trust, user experience (UX), and platform abandonment.</span></li>
-                </ul>
-            </div>
-
-            <!-- FuturePharm Experience (Existing) -->
-            <div class="experience-card">
-                <div class="exp-header">
-                    <div class="exp-title-block">
-                        <h3 data-i18n="jobTitle">Technical Marketing & Web Operations Lead (Intern)</h3>
-                        <div class="exp-company-row">
-                            <p class="company">FuturePharm Joint Stock Company</p>
-                            <a href="https://futurepharm.vn" target="_blank" class="company-link">Futurepharm.vn</a>
-                        </div>
-                    </div>
-                    <span class="date-badge">Sept 2025 – Nov 2025</span>
-                </div>
-                <ul class="exp-details">
-                    <li><strong data-i18n="jobTask1Tag">System Administration:</strong> <span data-i18n="jobTask1Text">Created and managed a website using FastPanel, Cloudflare, and WordPress from scratch.</span></li>
-                    <li><strong data-i18n="jobTask2Tag">Performance & SEO:</strong> <span data-i18n="jobTask2Text">Engineered site structures and server-side caching to ensure optimal load speeds and search visibility.</span></li>
-                    <li><strong data-i18n="jobTask3Tag">Content Strategy:</strong> <span data-i18n="jobTask3Text">Executed a short-form video strategy (60+ assets) on TikTok for ads to increase brand recognition and engagement.</span></li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section class="section reveal" id="contact">
-        <div class="content-box" style="text-align: center; max-width: 700px; margin: 0 auto;">
-            <h2 class="section-title" data-i18n="contactSectionTitle" style="border-bottom: none; margin-bottom: 10px;">Get In Touch</h2>
-            <p data-i18n="contactSectionDesc" style="color: var(--text); opacity: 0.9; margin-bottom: 30px;">
-                Whether you have a question, a project proposal, or just want to say hi, I'll try my best to get back to you!
-            </p>
-            
-            <form action="https://formspree.io/f/xykbblpy" method="POST" class="contact-form">
-                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
-                    <input type="text" name="name" required class="form-input" placeholder="Your Name" data-i18n-placeholder="formName">
-                    <input type="email" name="email" required class="form-input" placeholder="Your Email Address" data-i18n-placeholder="formEmail">
-                </div>
-                <textarea name="message" rows="5" required class="form-input" placeholder="How can I help you?" data-i18n-placeholder="formMessage" style="margin-bottom: 20px; resize: vertical;"></textarea>
-                <button type="submit" class="btn primary-btn" style="width: 100%; padding: 15px; font-size: 1.1rem;" data-i18n="formSubmit">
-                    Send Message <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <section class="section reveal" id="analytics">
-        <div class="content-box">
-            <h2 class="section-title" data-i18n="analyticsTitle">Live Portfolio Analytics</h2>
-            <p style="color: var(--text); opacity: 0.9; margin-bottom: 20px;">
-                Transparency is key in data-driven marketing. Here is the live, real-time traffic data for this exact portfolio, pulled securely from GA4 via Looker Studio.
-            </p>
-            
-            <div style="width: 100%; height: 450px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0,0,0,0.2);">
-                <iframe width="100%" height="100%" src="https://lookerstudio.google.com/embed/reporting/2c5acde8-3e65-4a7a-9176-c14a27e3525d/page/JMEuF?hl=en" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
-            </div>
-        </div>
-    </section>
-
+    <!-- ===== Footer ===== -->
     <footer class="footer">
+        <div class="footer-mega" aria-hidden="true">DINH GIA THINH</div>
         <div class="footer-content">
-            <div class="social-links">
-                <a href="https://github.com/ThinkingT1" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/%C4%91inh-gia-th%E1%BB%8Bnh-277732314/" target="_blank"><i class="fab fa-linkedin"></i></a> 
-            </div>
             <p>&copy; 2026 Dinh Gia Thinh. <span data-i18n="footerText">Built with HTML, CSS & JS.</span></p>
-            <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
-        </div>
-       <div style="text-align: center; margin-top: 20px;">
-            <p style="color: var(--text); font-size: 0.9rem;">Total Portfolio Views 👀</p>
-            <img src="https://komarev.com/ghpvc/?username=thinkingt1-portfolio&color=58A6FF&style=flat-square&label=hits" alt="Hits">
+            <div class="social-links">
+                <a href="https://github.com/ThinkingT1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/%C4%91inh-gia-th%E1%BB%8Bnh-277732314/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="views">
+                <span data-i18n="viewsLabel">Total Portfolio Views 👀</span>
+                <img src="https://komarev.com/ghpvc/?username=thinkingt1-portfolio&color=58A6FF&style=flat-square&label=hits" alt="Hits">
+            </div>
         </div>
     </footer>
+
+    <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
     <script src="script.js"></script>
 </body>
 </html>
