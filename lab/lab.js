@@ -480,11 +480,11 @@ function renderLegend(listEl, items) {
 
 function renderUnitEconomics(res) {
     const { econ, margin, requiredLift } = res;
-    $('#ue-sell').innerHTML = money(econ.sell) + Lab.altTag(econ.sell);
+    $('#ue-sell').textContent = money(econ.sell);
     $('#ue-sell-meta').textContent = plan.discount > 0 ? t('ueSellMeta', { d: plan.discount, p: money(plan.price) }) : t('ueNoDiscount');
 
     const contribEl = $('#ue-contrib');
-    contribEl.innerHTML = money(econ.contrib) + Lab.altTag(econ.contrib);
+    contribEl.textContent = money(econ.contrib);
     contribEl.classList.toggle('is-bad', econ.contrib <= 0);
     const metaEl = $('#ue-contrib-meta');
     metaEl.textContent = t('ueMarginMeta', { m: fmtPct(margin) });
@@ -796,7 +796,6 @@ function renderPlan() {
     const res = computePlan();
     lastPlan = res;
     renderPlanOutputs();
-    $('#price-alt').innerHTML = Lab.altTag(plan.price);
     $('#cat-behavior').textContent = t(`beh_${res.cat.id}`);
     $('#cat-assumption').innerHTML = t('catAssume', { cat: t(`cat_${res.cat.id}`), cpc: money(res.cat.cpc), cvr: fmtPct(res.cat.cvr / 100) });
     renderUnitEconomics(res);
@@ -839,8 +838,7 @@ function syncSimInputs() {
     });
 }
 
-// altVnd: optional VND amount to show converted to the other currency underneath
-function setKpi(el, text, state, altVnd) {
+function setKpi(el, text, state) {
     if (el.dataset.main !== text && !reduceMotion) {
         el.classList.remove('bump');
         void el.offsetWidth;
@@ -848,7 +846,6 @@ function setKpi(el, text, state, altVnd) {
     }
     el.dataset.main = text;
     el.textContent = text;
-    if (altVnd !== undefined) el.insertAdjacentHTML('beforeend', Lab.altTag(altVnd));
     el.classList.toggle('is-good', state === 'good');
     el.classList.toggle('is-bad', state === 'bad');
 }
@@ -874,10 +871,10 @@ function renderSim() {
     const beRoas = 1 / m;
     const good = contribution > 0;
 
-    setKpi($('#kpi-revenue'), money(revenue), undefined, revenue);
+    setKpi($('#kpi-revenue'), money(revenue));
     setKpi($('#kpi-roas'), fmtRoas(roas));
     setKpi($('#kpi-orders'), fmtNum(orders));
-    setKpi($('#kpi-contrib'), money(contribution), good ? 'good' : 'bad', contribution);
+    setKpi($('#kpi-contrib'), money(contribution), good ? 'good' : 'bad');
 
     $('#f-visitors').textContent = fmtNum(visitors);
     $('#f-rate').textContent = `${fmtNum(sim.cvr, 1)}%`;

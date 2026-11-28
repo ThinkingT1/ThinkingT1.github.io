@@ -9,33 +9,39 @@
 
 const { $, $$, reduceMotion, t, fmtNum, trackEvent } = Lab;
 
-// Price points per currency. USD uses realistic native prices (e.g. $39.95)
-// rather than converted ones, because price psychology depends on the digits.
-const PRICES = {
-    VND: {
-        hpOld: 1000000, hpNow: 799000, save: 201000,
-        bagHigh: 2000000, bagLow: 150000, buckets: [300000, 600000, 1000000, 1500000],
-        plans: { basic: 49000, plus: 95000, premium: 99000 },
-        sneakers: 890000, skinBase: 249000, skinShip: 30000, skinTotal: 279000,
-        premiumModel: 2490000, midModel: 1290000, threshold: 300000,
-    },
-    USD: {
-        hpOld: 50, hpNow: 39.95, save: 10.05,
-        bagHigh: 150, bagLow: 15, buckets: [25, 50, 80, 120],
-        plans: { basic: 4.99, plus: 9.49, premium: 9.99 },
-        sneakers: 59, skinBase: 24, skinShip: 5, skinTotal: 29,
-        premiumModel: 199, midModel: 99, threshold: 35,
-    },
+// Price points in VND. In USD mode every one is converted at the live rate.
+const PRICES_VND = {
+    hpOld: 1000000, hpNow: 799000,
+    bagHigh: 2000000, bagLow: 150000, buckets: [300000, 600000, 1000000, 1500000],
+    plans: { basic: 49000, plus: 95000, premium: 99000 },
+    sneakers: 890000, skinBase: 249000, skinShip: 30000,
+    premiumModel: 2490000, midModel: 1290000, threshold: 300000,
 };
-const P = () => PRICES[Lab.currency];
 
-// Format a price point in the current currency ($59, $39.95, 890,000 ₫)
-function price(x) {
-    if (!Lab.isUSD()) return Lab.fmtDisplay(x);
-    const digits = Number.isInteger(x) ? 0 : 2;
-    return new Intl.NumberFormat(Lab.locale(), { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x);
+// Converted to cents, with totals rebuilt from their parts so the maths
+// on screen still adds up exactly (e.g. base + shipping = total).
+function P() {
+    const cents = vnd => (Lab.isUSD() ? Math.round(Lab.toDisplay(vnd) * 100) / 100 : vnd);
+    const v = PRICES_VND;
+    const hpOld = cents(v.hpOld), hpNow = cents(v.hpNow);
+    const skinBase = cents(v.skinBase), skinShip = cents(v.skinShip);
+    return {
+        hpOld, hpNow, save: Math.round((hpOld - hpNow) * 100) / 100,
+        bagHigh: cents(v.bagHigh), bagLow: cents(v.bagLow),
+        buckets: v.buckets.map(b => (Lab.isUSD() ? Math.round(Lab.toDisplay(b)) : b)),
+        plans: { basic: cents(v.plans.basic), plus: cents(v.plans.plus), premium: cents(v.plans.premium) },
+        sneakers: cents(v.sneakers), skinBase, skinShip, skinTotal: Math.round((skinBase + skinShip) * 100) / 100,
+        premiumModel: cents(v.premiumModel), midModel: cents(v.midModel),
+        threshold: Lab.isUSD() ? Math.round(Lab.toDisplay(v.threshold)) : v.threshold,
+    };
 }
-const priceShort = x => (Lab.isUSD() ? price(x) : Lab.moneyCompactDisplay(x));
+
+// Format a price point that is already in the display currency
+const price = x => Lab.fmtDisplay(x);
+// Short form for range labels: whole dollars, or compact đồng (300K ₫)
+const priceShort = x => (Lab.isUSD()
+    ? new Intl.NumberFormat(Lab.locale(), { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(x)
+    : Lab.moneyCompactDisplay(x));
 
 // Test texts get the price points as {placeholders}; a "_usd" variant wins in USD mode
 function tt(key) {
@@ -316,7 +322,7 @@ function planCards(variant, { interactive, selected, compact }) {
             `<li class="${on ? 'on' : 'off'}"><i class="fas ${on ? 'fa-check' : 'fa-times'}" aria-hidden="true"></i> ${t(`feat_${f}`)}</li>`).join('');
         const inner = `
             <span class="plan-name">${t(`plan_${id}`)}</span>
-            <span class="plan-price">${price(P().plans[id])}<small>${t('perMonth')}</small></span>${Lab.altTagOfDisplay(P().plans[id])}
+            <span class="plan-price">${price(P().plans[id])}<small>${t('perMonth')}</small></span>
             <ul class="plan-feats">${feats}</ul>`;
         const cls = `plan-card${selected === id ? ' is-selected' : ''}`;
         return interactive
@@ -333,7 +339,7 @@ function renderMock(id, variant, { compact = false, interactive = false, selecte
             return mockShell({
                 compact, icon: 'fas fa-headphones', tone: 1, img: 'headphones',
                 title: t('prodHeadphones'), meta: t('prodHeadphonesMeta'),
-                body: `<div class="mock-price-row"><span class="mock-price">${price(P().hpNow)}</span><s class="mock-old">${price(P().hpOld)}</s>${Lab.altTagOfDisplay(P().hpNow)}</div>
+                body: `<div class="mock-price-row"><span class="mock-price">${price(P().hpNow)}</span><s class="mock-old">${price(P().hpOld)}</s></div>
                        <span class="mock-badge">${badge}</span>`,
             });
         }
@@ -360,15 +366,15 @@ function renderMock(id, variant, { compact = false, interactive = false, selecte
             return mockShell({
                 compact, icon: 'fas fa-shoe-prints', tone: 3, img: 'sneakers',
                 title: t('prodSneakers'), meta: t('prodSneakersMeta'),
-                body: `<div class="mock-price-row"><span class="mock-price">${price(P().sneakers)}</span>${Lab.altTagOfDisplay(P().sneakers)}</div>
+                body: `<div class="mock-price-row"><span class="mock-price">${price(P().sneakers)}</span></div>
                        <ul class="mock-cues">${cues}<li><i class="fas fa-undo" aria-hidden="true"></i> ${t('freeReturns')}</li></ul>`,
             });
         }
         case 'shipping': {
             const body = variant === 'A'
-                ? `<div class="mock-price-row"><span class="mock-price">${price(P().skinBase)}</span>${Lab.altTagOfDisplay(P().skinBase)}</div>
+                ? `<div class="mock-price-row"><span class="mock-price">${price(P().skinBase)}</span></div>
                    <p class="mock-ship">${t('plusShipping', { x: price(P().skinShip) })}</p>`
-                : `<div class="mock-price-row"><span class="mock-price">${price(P().skinTotal)}</span>${Lab.altTagOfDisplay(P().skinTotal)}</div>
+                : `<div class="mock-price-row"><span class="mock-price">${price(P().skinTotal)}</span></div>
                    <span class="mock-badge is-green"><i class="fas fa-truck" aria-hidden="true"></i> ${t('freeShipping')}</span>`;
             return mockShell({ compact, icon: 'fas fa-spa', tone: 4, img: 'skincare', title: t('prodSkincare'), meta: t('prodSkincareMeta'), body });
         }

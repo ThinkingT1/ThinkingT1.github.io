@@ -57,26 +57,12 @@ window.Lab = (() => {
     // Format a VND amount in the display currency
     const money = vnd => fmtDisplay(toDisplay(vnd));
 
-    // The same amount in the *other* currency, e.g. "≈ $30.92" or "≈ 1,032,000 ₫"
-    function altOfDisplay(x) {
-        if (isUSD()) {
-            const vnd = Math.round((x * fx.rate) / 1000) * 1000;
-            return `≈ ${x < 0 ? '−' : ''}${fmtNum(Math.abs(vnd))} ₫`;
-        }
-        const usd = x / fx.rate;
-        const a = Math.abs(usd);
-        const digits = a < 100 ? 2 : 0;
-        return `≈ ${usd < 0 ? '−' : ''}${new Intl.NumberFormat(locale(), { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(a)}`;
-    }
-    const altMoney = vnd => altOfDisplay(toDisplay(vnd));
+    // Shown in the currency button's tooltip
     function rateNote() {
         const rate = fmtNum(Math.round(fx.rate));
         const kind = fx.live ? (lang === 'vn' ? 'tỷ giá trực tiếp' : 'live rate') : (lang === 'vn' ? 'tỷ giá ước tính' : 'approximate rate');
         return `1 USD ≈ ${rate} ₫ · ${kind}`;
     }
-    // Small secondary amount as HTML; the rate is in the tooltip
-    const altTagOfDisplay = x => `<span class="alt-money" title="${rateNote()}">${altOfDisplay(x)}</span>`;
-    const altTag = vnd => altTagOfDisplay(toDisplay(vnd));
     // Compact form for chart axes, e.g. "5M ₫" / "$1.2K"
     const moneyCompactDisplay = x => new Intl.NumberFormat(locale(), {
         style: 'currency', currency: isUSD() ? 'USD' : 'VND', notation: 'compact', maximumFractionDigits: 1,
@@ -106,7 +92,7 @@ window.Lab = (() => {
             btn.setAttribute('aria-label', isUSD()
                 ? (lang === 'vn' ? 'Đổi sang VND' : 'Show prices in VND')
                 : (lang === 'vn' ? 'Đổi sang USD' : 'Show prices in USD'));
-            btn.title = btn.getAttribute('aria-label');
+            btn.title = `${btn.getAttribute('aria-label')} (${rateNote()})`;
         }
         $$('[data-currency-symbol]').forEach(el => { el.textContent = symbol(); });
     }
@@ -274,7 +260,7 @@ window.Lab = (() => {
         t, locale, fmtNum, trackEvent,
         get currency() { return currency; },
         isUSD, symbol, toDisplay, fromDisplay, fmtDisplay, money, moneyCompactDisplay,
-        altMoney, altOfDisplay, altTag, altTagOfDisplay, rateNote,
+        rateNote,
         initChrome, observeReveals, bindSpotlight, bindMagnetic,
     };
 })();
