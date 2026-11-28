@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Planner & Simulator | Dinh Gia Thinh</title>
+    <meta name="description" content="Plan an e-commerce campaign by product type and pricing, then stress-test its profitability. Part of Dinh Gia Thinh's Growth & Commerce Lab.">
+    <meta name="theme-color" content="#07090d">
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="lab.css">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9FC9S234L6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-9FC9S234L6');
+    </script>
+</head>
+<body class="lab-page">
+    <div class="gemini-argb-bg" aria-hidden="true">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="glow-orb orb-4"></div>
+        <div class="glow-orb orb-5"></div>
+        <div class="glow-orb orb-6"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-noise"></div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="nav-wrap">
+        <nav class="navbar" aria-label="Main">
+            <a href="../index.html" class="logo" aria-label="Portfolio home">
+                <span class="logo-mark">GT</span>
+                <span class="logo-text">Gia Thinh</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#planner" data-i18n="navPlanner">Planner</a></li>
+                <li><a href="#simulator" data-i18n="navSimulator">Simulator</a></li>
+                <li><a href="../index.html#lab" data-i18n="navBack">Portfolio</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="lang-toggle" class="icon-btn lang-btn" type="button">VN</button>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <!-- ===== Page header ===== -->
+        <header class="section lab-hero">
+            <a href="../index.html#lab" class="back-link reveal"><i class="fas fa-arrow-left"></i> <span data-i18n="backToLab">Growth & Commerce Lab</span></a>
+            <span class="eyebrow reveal" data-i18n="labEyebrow">Experiment 01 · Performance marketing</span>
+            <h1 class="lab-title reveal"><span data-i18n="labTitleA">Campaign Planner</span> <span class="gradient-text" data-i18n="labTitleB">&amp; Simulator</span></h1>
+            <p class="lab-lede reveal" data-i18n="labLede">Pick a product, set its price, and see how discounts, channel choices and ad spend decide whether a campaign actually makes money.</p>
+            <div class="lab-notes reveal">
+                <span class="note-chip"><i class="fas fa-flask"></i> <span data-i18n="noteDemo">Interactive demo</span></span>
+                <span class="note-chip"><i class="fas fa-info-circle"></i> <span data-i18n="noteAssume">Illustrative assumptions, not industry benchmarks</span></span>
+            </div>
+        </header>
+
+        <!-- ===== STEP 1 — PLANNER ===== -->
+        <section class="section lab-section" id="planner">
+            <div class="section-head reveal">
+                <span class="eyebrow">01 <span class="eyebrow-line"></span> <span data-i18n="step1Eyebrow">Step 1</span></span>
+                <h2 class="section-title" data-i18n="step1Title">Plan the campaign</h2>
+                <p class="section-desc" data-i18n="step1Desc">Choose what you sell and how you price it. The plan updates instantly.</p>
+            </div>
+
+            <div class="planner-layout">
+                <!-- Inputs -->
+                <form class="tile planner-inputs reveal" id="plan-form" novalidate>
+                    <fieldset>
+                        <legend data-i18n="fsProduct">Product type</legend>
+                        <div class="category-grid" id="category-grid" role="radiogroup"></div>
+                        <p class="cat-behavior" id="cat-behavior"></p>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend data-i18n="fsPricing">Pricing</legend>
+
+                        <div class="field-group">
+                            <label for="plan-price" class="field-label" data-i18n="lblPrice">List price</label>
+                            <div class="input-affix">
+                                <input type="number" id="plan-price" class="field" min="10000" max="50000000" step="1000" inputmode="numeric">
+                                <span class="affix">₫</span>
+                            </div>
+                        </div>
+
+                        <div class="range-field">
+                            <div class="range-top"><label for="plan-cogs" data-i18n="lblCogs">Product cost</label><output id="out-plan-cogs" for="plan-cogs"></output></div>
+                            <input type="range" class="range" id="plan-cogs" min="5" max="95" step="1" data-plan="cogs">
+                            <p class="hint" data-i18n="hintCogs">% of list price</p>
+                        </div>
+
+                        <div class="range-field">
+                            <div class="range-top"><label for="plan-fees" data-i18n="lblFees">Platform, payment &amp; shipping fees</label><output id="out-plan-fees" for="plan-fees"></output></div>
+                            <input type="range" class="range" id="plan-fees" min="0" max="40" step="1" data-plan="fees">
+                            <p class="hint" data-i18n="hintFees">% of selling price</p>
+                        </div>
+
+                        <div class="range-field">
+                            <div class="range-top"><label for="plan-discount" data-i18n="lblDiscount">Discount</label><output id="out-plan-discount" for="plan-discount"></output></div>
+                            <input type="range" class="range" id="plan-discount" min="0" max="50" step="1" data-plan="discount">
+                        </div>
+
+                        <div class="range-field">
+                            <div class="range-top"><label for="plan-lift" data-i18n="lblLift">Conversion lift per 10% off</label><output id="out-plan-lift" for="plan-lift"></output></div>
+                            <input type="range" class="range" id="plan-lift" min="0" max="60" step="1" data-plan="lift">
+                            <p class="hint" data-i18n="hintLift">Assumption: how strongly buyers respond to discounts</p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend data-i18n="fsCampaign">Campaign</legend>
+
+                        <div class="field-group">
+                            <span class="field-label" id="goal-label" data-i18n="lblGoal">Campaign goal</span>
+                            <div class="seg-control" role="radiogroup" aria-labelledby="goal-label">
+                                <label><input type="radio" name="goal" value="launch"><span data-i18n="goal_launch">Product launch</span></label>
+                                <label><input type="radio" name="goal" value="sale"><span data-i18n="goal_sale">Seasonal sale</span></label>
+                                <label><input type="radio" name="goal" value="always"><span data-i18n="goal_always">Always-on</span></label>
+                            </div>
+                        </div>
+
+                        <div class="range-field">
+                            <div class="range-top"><label for="plan-budget" data-i18n="lblBudget">Ad budget</label><output id="out-plan-budget" for="plan-budget"></output></div>
+                            <input type="range" class="range" id="plan-budget" min="1000000" max="100000000" step="500000" data-plan="budget">
+                        </div>
+
+                        <div class="range-field">
+                            <div class="range-top"><label for="plan-weeks" data-i18n="lblWeeks">Duration</label><output id="out-plan-weeks" for="plan-weeks"></output></div>
+                            <input type="range" class="range" id="plan-weeks" min="1" max="12" step="1" data-plan="weeks">
+                        </div>
+                    </fieldset>
+
+                    <p class="assumption" id="cat-assumption"></p>
+                </form>
+
+                <!-- Outputs -->
+                <div class="planner-outputs">
+                    <!-- Unit economics -->
+                    <article class="tile reveal">
+                        <div class="tile-head">
+                            <h3 data-i18n="ueTitle">Unit economics</h3>
+                            <p class="tile-sub" data-i18n="ueSub">Where the money from each order goes</p>
+                        </div>
+                        <div class="stat-row">
+                            <div class="stat-tile">
+                                <span class="stat-tile-label" data-i18n="ueSell">Selling price</span>
+                                <span class="stat-tile-value" id="ue-sell">–</span>
+                                <span class="stat-tile-meta" id="ue-sell-meta"></span>
+                            </div>
+                            <div class="stat-tile">
+                                <span class="stat-tile-label" data-i18n="ueContrib">Contribution per order</span>
+                                <span class="stat-tile-value" id="ue-contrib">–</span>
+                                <span class="stat-tile-meta" id="ue-contrib-meta"></span>
+                            </div>
+                            <div class="stat-tile">
+                                <span class="stat-tile-label" data-i18n="ueLift">Extra orders needed</span>
+                                <span class="stat-tile-value" id="ue-lift">–</span>
+                                <span class="stat-tile-meta" data-i18n="ueLiftMeta">to match full-price profit</span>
+                            </div>
+                        </div>
+                        <div class="segbar" id="ue-bar" role="list"></div>
+                        <ul class="legend legend-table" id="ue-legend"></ul>
+                    </article>
+
+                    <!-- Discount curve -->
+                    <article class="tile reveal">
+                        <div class="tile-head">
+                            <h3 data-i18n="chartTitle">Which discount earns the most?</h3>
+                            <p class="tile-sub" data-i18n="chartSub">Campaign contribution after ad spend (₫), by discount level</p>
+                        </div>
+                        <div class="chart-wrap" id="discount-chart">
+                            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+                        </div>
+                        <p class="chart-insight" id="chart-insight"></p>
+                        <details class="data-table">
+                            <summary data-i18n="showTable">Show data table</summary>
+                            <table>
+                                <thead>
+                                    <tr><th data-i18n="thDiscount">Discount</th><th data-i18n="thPrice">Selling price</th><th data-i18n="thOrders">Est. orders</th><th data-i18n="thContrib">Contribution</th></tr>
+                                </thead>
+                                <tbody id="curve-table"></tbody>
+                            </table>
+                        </details>
+                    </article>
+
+                    <!-- Channel mix -->
+                    <article class="tile reveal">
+                        <div class="tile-head">
+                            <h3 data-i18n="mixTitle">Recommended channel mix</h3>
+                            <p class="tile-sub" data-i18n="mixSub">Share of ad budget, based on product type and goal</p>
+                        </div>
+                        <ul class="bar-list" id="mix-list"></ul>
+                    </article>
+
+                    <!-- Timeline -->
+                    <article class="tile reveal">
+                        <div class="tile-head">
+                            <h3 data-i18n="tlTitle">Campaign timeline</h3>
+                            <p class="tile-sub" id="tl-sub"></p>
+                        </div>
+                        <div class="segbar" id="tl-bar" role="list"></div>
+                        <ul class="legend" id="tl-legend"></ul>
+                        <div class="table-scroll">
+                            <table class="phase-table">
+                                <thead>
+                                    <tr><th data-i18n="thPhase">Phase</th><th data-i18n="thDays">Days</th><th data-i18n="thBudget">Budget</th><th data-i18n="thFocus">Focus</th></tr>
+                                </thead>
+                                <tbody id="tl-table"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- Strategy notes -->
+                    <article class="tile reveal">
+                        <div class="tile-head">
+                            <h3 data-i18n="notesTitle">Strategy notes</h3>
+                        </div>
+                        <ul class="notes-list" id="notes-list"></ul>
+                    </article>
+
+                    <div class="apply-bar reveal">
+                        <button type="button" class="btn btn-primary btn-lg magnetic" id="apply-plan">
+                            <span data-i18n="applyBtn">Send plan to simulator</span> <i class="fas fa-arrow-down"></i>
+                        </button>
+                        <p class="hint" id="apply-hint" data-i18n="applyHint">Pre-fills the simulator below with this plan's numbers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== STEP 2 — SIMULATOR ===== -->
+        <section class="section lab-section" id="simulator">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 <span class="eyebrow-line"></span> <span data-i18n="step2Eyebrow">Step 2</span></span>
+                <h2 class="section-title" data-i18n="step2Title">Stress-test the numbers</h2>
+                <p class="section-desc" data-i18n="step2Desc">The plan pre-fills these sliders. Change any assumption to see where the campaign stops making money.</p>
+            </div>
+
+            <div class="sim-layout">
+                <div class="tile sim-controls reveal" id="sim-form">
+                    <div class="range-field">
+                        <div class="range-top"><label for="sim-budget" data-i18n="simBudget">Ad budget</label><output id="out-sim-budget" for="sim-budget"></output></div>
+                        <input type="range" class="range" id="sim-budget" min="1000000" max="100000000" step="500000" data-sim="budget">
+                    </div>
+                    <div class="range-field">
+                        <div class="range-top"><label for="sim-cpc" data-i18n="simCpc">Cost per click (CPC)</label><output id="out-sim-cpc" for="sim-cpc"></output></div>
+                        <input type="range" class="range" id="sim-cpc" min="300" max="10000" step="100" data-sim="cpc">
+                    </div>
+                    <div class="range-field">
+                        <div class="range-top"><label for="sim-cvr" data-i18n="simCvr">Conversion rate</label><output id="out-sim-cvr" for="sim-cvr"></output></div>
+                        <input type="range" class="range" id="sim-cvr" min="0.2" max="10" step="0.1" data-sim="cvr">
+                    </div>
+                    <div class="range-field">
+                        <div class="range-top"><label for="sim-aov" data-i18n="simAov">Average order value</label><output id="out-sim-aov" for="sim-aov"></output></div>
+                        <input type="range" class="range" id="sim-aov" min="30000" max="5000000" step="1000" data-sim="aov">
+                    </div>
+                    <div class="range-field">
+                        <div class="range-top"><label for="sim-margin" data-i18n="simMargin">Contribution margin before ads</label><output id="out-sim-margin" for="sim-margin"></output></div>
+                        <input type="range" class="range" id="sim-margin" min="1" max="90" step="0.1" data-sim="margin">
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-block" id="sim-reset"><i class="fas fa-undo"></i> <span data-i18n="resetBtn">Reset to plan</span></button>
+                </div>
+
+                <div class="sim-results">
+                    <div class="kpi-grid reveal">
+                        <div class="tile kpi">
+                            <span class="stat-tile-label" data-i18n="kpiRevenue">Projected revenue</span>
+                            <span class="kpi-value" id="kpi-revenue">–</span>
+                        </div>
+                        <div class="tile kpi">
+                            <span class="stat-tile-label" data-i18n="kpiRoas">Return on ad spend</span>
+                            <span class="kpi-value" id="kpi-roas">–</span>
+                        </div>
+                        <div class="tile kpi">
+                            <span class="stat-tile-label" data-i18n="kpiOrders">Orders</span>
+                            <span class="kpi-value" id="kpi-orders">–</span>
+                        </div>
+                        <div class="tile kpi">
+                            <span class="stat-tile-label" data-i18n="kpiContrib">Contribution after ads</span>
+                            <span class="kpi-value" id="kpi-contrib">–</span>
+                        </div>
+                    </div>
+
+                    <article class="tile reveal">
+                        <div class="tile-head">
+                            <h3 data-i18n="funnelTitle">From click to order</h3>
+                        </div>
+                        <div class="flow">
+                            <div class="flow-step">
+                                <span class="stat-tile-label" data-i18n="fVisitors">Visitors</span>
+                                <span class="flow-value" id="f-visitors">–</span>
+                            </div>
+                            <div class="flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i><span id="f-rate"></span></div>
+                            <div class="flow-step">
+                                <span class="stat-tile-label" data-i18n="fOrders">Orders</span>
+                                <span class="flow-value" id="f-orders">–</span>
+                            </div>
+                            <div class="flow-step">
+                                <span class="stat-tile-label" data-i18n="fCpa">Cost per order</span>
+                                <span class="flow-value" id="f-cpa">–</span>
+                            </div>
+                            <div class="flow-step">
+                                <span class="stat-tile-label" data-i18n="fMaxCpa">Break-even cost per order</span>
+                                <span class="flow-value" id="f-maxcpa">–</span>
+                            </div>
+                        </div>
+
+                        <div class="meter-block">
+                            <div class="meter-head">
+                                <span class="stat-tile-label" data-i18n="meterTitle">ROAS vs break-even ROAS</span>
+                                <span class="meter-status" id="meter-status"></span>
+                            </div>
+                            <div class="meter" id="meter" role="img">
+                                <div class="meter-fill" id="meter-fill"></div>
+                                <div class="meter-mark" id="meter-mark"><span id="meter-mark-label"></span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="insight reveal" id="sim-insight" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <p class="model-note reveal"><i class="fas fa-info-circle"></i> <span data-i18n="modelNote">Simplified model: cost per click and conversion rate stay constant as spend grows. Real campaigns hit diminishing returns, so treat results as directional, not forecasts.</span></p>
+        </section>
+    </main>
+
+    <footer class="lab-footer">
+        <a href="../index.html#lab" class="contact-link"><i class="fas fa-arrow-left"></i> <span data-i18n="footerBack">Back to the portfolio</span></a>
+        <p>&copy; 2026 Dinh Gia Thinh · Growth &amp; Commerce Lab</p>
+    </footer>
+
+    <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <script src="lab-common.js"></script>
+    <script src="lab.js"></script>
+</body>
+</html>

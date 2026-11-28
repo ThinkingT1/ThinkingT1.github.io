@@ -60,6 +60,7 @@
                 <li><a href="#about" data-i18n="navAbout">About</a></li>
                 <li><a href="#projects" data-i18n="navWork">Work</a></li>
                 <li><a href="#experience" data-i18n="navExp">Experience</a></li>
+                <li><a href="#lab" data-i18n="navLab">Lab</a></li>
                 <li><a href="#contact" data-i18n="navContact">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -488,50 +489,60 @@
             </div>
         </section>
 
-        <!-- ===== 05 PLAYGROUND (live tools + analytics) ===== -->
-        <section class="section" id="playground">
+        <!-- ===== 05 GROWTH & COMMERCE LAB ===== -->
+        <section class="section" id="lab">
             <div class="section-head reveal">
-                <span class="eyebrow">05 <span class="eyebrow-line"></span> <span data-i18n="playEyebrow">Playground</span></span>
-                <h2 class="section-title" data-i18n="playTitle">Live Tools & Data</h2>
+                <span class="eyebrow">05 <span class="eyebrow-line"></span> <span data-i18n="labEyebrow">Experiments</span></span>
+                <h2 class="section-title" data-i18n="labTitle">Growth & Commerce Lab</h2>
+                <p class="section-lede" data-i18n="labLede">Exploring where consumer behavior, marketing analytics and technology meet, through interactive experiments.</p>
             </div>
 
-            <div class="play-grid" data-stagger>
-                <article class="tile converter spotlight reveal">
-                    <h3 data-i18n="currencyTitle"><i class="fas fa-exchange-alt"></i> Live Currency Converter</h3>
-                    <p class="muted" data-i18n="currencyDesc">A real-time E-Commerce utility fetching live exchange rates via API.</p>
+            <div class="lab-grid" data-stagger>
+                <a href="lab/campaign-simulator.html" class="tile lab-card lab-card-main spotlight reveal">
+                    <div class="lab-card-top">
+                        <div class="tile-icon"><i class="fas fa-chart-line"></i></div>
+                        <span class="lab-status live"><span class="pulse-dot small"></span> <span data-i18n="labLive">Live</span></span>
+                        <span class="project-num" data-i18n="labExp1">Experiment 01</span>
+                    </div>
+                    <div class="lab-card-body">
+                        <div>
+                            <h3 data-i18n="lab1Title">Campaign Planner & Simulator</h3>
+                            <p data-i18n="lab1Text">Pick a product type and pricing strategy, get a channel mix and campaign timeline, then stress-test whether the campaign actually makes money.</p>
+                            <ul class="chips">
+                                <li data-i18n="lab1Chip1">Pricing &amp; discounts</li><li data-i18n="lab1Chip2">Channel mix</li><li>ROAS</li><li data-i18n="lab1Chip3">Break-even</li>
+                            </ul>
+                        </div>
+                        <div class="lab-preview" aria-hidden="true">
+                            <div class="lab-preview-bars">
+                                <span style="--h:38%"></span><span style="--h:56%"></span><span style="--h:72%"></span><span style="--h:84%"></span><span style="--h:78%"></span><span style="--h:61%"></span><span style="--h:44%"></span>
+                            </div>
+                            <div class="lab-preview-line"></div>
+                        </div>
+                    </div>
+                    <span class="lab-cta"><span data-i18n="labOpen">Open the lab</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
 
-                    <div class="converter-row">
-                        <input type="number" id="currency-amount" value="1" min="1" class="field field-amount" aria-label="Amount">
-                        <select id="currency-base" class="field" aria-label="From currency">
-                            <option value="USD">USD ($)</option>
-                            <option value="EUR">EUR (€)</option>
-                            <option value="JPY">JPY (¥)</option>
-                            <option value="AUD">AUD ($)</option>
-                        </select>
-                        <span class="converter-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-                        <select id="currency-target" class="field" aria-label="To currency">
-                            <option value="VND" selected>VND (₫)</option>
-                            <option value="USD">USD ($)</option>
-                            <option value="EUR">EUR (€)</option>
-                            <option value="JPY">JPY (¥)</option>
-                        </select>
-                        <button id="convert-btn" class="btn btn-primary" type="button" data-i18n="convertBtn">Convert</button>
+                <a href="lab/pricing-psychology.html" class="tile lab-card lab-card-live spotlight reveal">
+                    <div class="lab-card-top">
+                        <div class="tile-icon"><i class="fas fa-brain"></i></div>
+                        <span class="lab-status live"><span class="pulse-dot small"></span> <span data-i18n="labLive">Live</span></span>
+                        <span class="project-num" data-i18n="labExp2">Experiment 02</span>
                     </div>
+                    <h3 data-i18n="lab2Title">Pricing Psychology Lab</h3>
+                    <p data-i18n="lab2Text">Five randomized tests on framing, anchoring, decoys, scarcity and free shipping. Make a choice, then see the principle behind it.</p>
+                    <span class="lab-cta"><span data-i18n="labTry">Take the tests</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
 
-                    <div class="converter-result" aria-live="polite">
-                        <span id="currency-result">---</span>
+                <a href="lab/creator-analyzer.html" class="tile lab-card lab-card-live spotlight reveal">
+                    <div class="lab-card-top">
+                        <div class="tile-icon"><i class="fas fa-user-friends"></i></div>
+                        <span class="lab-status live"><span class="pulse-dot small"></span> <span data-i18n="labLive">Live</span></span>
+                        <span class="project-num" data-i18n="labExp3">Experiment 03</span>
                     </div>
-                </article>
-
-                <article class="tile analytics reveal" id="analytics">
-                    <div class="analytics-head">
-                        <h3><span class="pulse-dot small"></span> <span data-i18n="analyticsTitle">Live Portfolio Analytics</span></h3>
-                        <p class="muted" data-i18n="analyticsDesc">Transparency is key in data-driven marketing. Here is the live, real-time traffic data for this exact portfolio, pulled securely from GA4 via Looker Studio.</p>
-                    </div>
-                    <div class="analytics-frame">
-                        <iframe width="100%" height="100%" src="https://lookerstudio.google.com/embed/reporting/2c5acde8-3e65-4a7a-9176-c14a27e3525d/page/JMEuF?hl=en" frameborder="0" style="border:0" allowfullscreen loading="lazy" title="Live portfolio analytics" sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
-                    </div>
-                </article>
+                    <h3 data-i18n="lab3Title">Creator Campaign Analyzer</h3>
+                    <p data-i18n="lab3Text">Compare KOLs and KOCs on reach, engagement, fee and cost per order, using your own numbers.</p>
+                    <span class="lab-cta"><span data-i18n="labCompare">Compare creators</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
             </div>
         </section>
 

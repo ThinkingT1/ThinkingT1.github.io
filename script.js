@@ -102,16 +102,28 @@ const translations = {
         job2Task4Tag: "Consumer Behavior & CRM:",
         job2Task4Text: "Acted as a frontline mediator for global travel disputes, observing real-time customer friction points in the digital booking journey to analyze digital trust, user experience (UX), and platform abandonment.",
 
-        // Playground
-        playEyebrow: "Playground",
-        playTitle: "Live Tools & Data",
-        currencyTitle: "<i class=\"fas fa-exchange-alt\"></i> Live Currency Converter",
-        currencyDesc: "A real-time E-Commerce utility fetching live exchange rates via API.",
-        convertBtn: "Convert",
-        currencyInvalid: "Please enter a valid amount.",
-        currencyError: "Error fetching rates. Please try again.",
-        analyticsTitle: "Live Portfolio Analytics",
-        analyticsDesc: "Transparency is key in data-driven marketing. Here is the live, real-time traffic data for this exact portfolio, pulled securely from GA4 via Looker Studio.",
+        // Growth & Commerce Lab
+        navLab: "Lab",
+        labEyebrow: "Experiments",
+        labTitle: "Growth & Commerce Lab",
+        labLede: "Exploring where consumer behavior, marketing analytics and technology meet, through interactive experiments.",
+        labLive: "Live",
+        labSoon: "In progress",
+        labOpen: "Open the lab",
+        labTry: "Take the tests",
+        labCompare: "Compare creators",
+        labExp1: "Experiment 01",
+        labExp2: "Experiment 02",
+        labExp3: "Experiment 03",
+        lab1Title: "Campaign Planner & Simulator",
+        lab1Text: "Pick a product type and pricing strategy, get a channel mix and campaign timeline, then stress-test whether the campaign actually makes money.",
+        lab1Chip1: "Pricing &amp; discounts",
+        lab1Chip2: "Channel mix",
+        lab1Chip3: "Break-even",
+        lab2Title: "Pricing Psychology Lab",
+        lab2Text: "Five randomized tests on framing, anchoring, decoys, scarcity and free shipping. Make a choice, then see the principle behind it.",
+        lab3Title: "Creator Campaign Analyzer",
+        lab3Text: "Compare KOLs and KOCs on reach, engagement, fee and cost per order, using your own numbers.",
 
         // Contact & footer
         contactSectionTitle: "Get In Touch",
@@ -222,16 +234,28 @@ const translations = {
         job2Task4Tag: "Hành vi Người tiêu dùng & CRM:",
         job2Task4Text: "Đóng vai trò điều phối viên cho các tranh chấp du lịch toàn cầu, quan sát các điểm nghẽn thực tế của khách hàng để phân tích trải nghiệm người dùng (UX) và tỷ lệ từ bỏ nền tảng.",
 
-        // Playground
-        playEyebrow: "Thử nghiệm",
-        playTitle: "Công cụ & Dữ liệu Trực tiếp",
-        currencyTitle: "<i class=\"fas fa-exchange-alt\"></i> Chuyển đổi Tiền tệ Trực tiếp",
-        currencyDesc: "Tiện ích Thương mại Điện tử xử lý tỷ giá hối đoái theo thời gian thực qua API.",
-        convertBtn: "Chuyển đổi",
-        currencyInvalid: "Vui lòng nhập số tiền hợp lệ.",
-        currencyError: "Lỗi tải tỷ giá. Vui lòng thử lại.",
-        analyticsTitle: "Phân tích Dữ liệu Trực tiếp",
-        analyticsDesc: "Minh bạch là chìa khóa trong marketing dựa trên dữ liệu. Đây là dữ liệu lưu lượng truy cập thời gian thực của chính portfolio này, được lấy an toàn từ GA4 qua Looker Studio.",
+        // Growth & Commerce Lab
+        navLab: "Lab",
+        labEyebrow: "Thử nghiệm",
+        labTitle: "Growth & Commerce Lab",
+        labLede: "Khám phá điểm giao giữa hành vi người tiêu dùng, phân tích marketing và công nghệ qua các thử nghiệm tương tác.",
+        labLive: "Đang chạy",
+        labSoon: "Đang phát triển",
+        labOpen: "Mở phòng lab",
+        labTry: "Làm bài test",
+        labCompare: "So sánh creator",
+        labExp1: "Thử nghiệm 01",
+        labExp2: "Thử nghiệm 02",
+        labExp3: "Thử nghiệm 03",
+        lab1Title: "Lập kế hoạch & Mô phỏng Chiến dịch",
+        lab1Text: "Chọn loại sản phẩm và chiến lược giá, nhận đề xuất phân bổ kênh và lộ trình chiến dịch, sau đó kiểm tra chiến dịch có thực sự sinh lời hay không.",
+        lab1Chip1: "Giá &amp; chiết khấu",
+        lab1Chip2: "Phân bổ kênh",
+        lab1Chip3: "Điểm hòa vốn",
+        lab2Title: "Phòng Lab Tâm lý Giá",
+        lab2Text: "Năm bài test ngẫu nhiên về hiệu ứng khung, mỏ neo giá, mồi nhử, khan hiếm và miễn phí vận chuyển. Hãy chọn, rồi khám phá nguyên lý phía sau.",
+        lab3Title: "Phân tích Chiến dịch Creator",
+        lab3Text: "So sánh KOL và KOC theo độ phủ, tương tác, chi phí và chi phí mỗi đơn hàng, với số liệu của chính bạn.",
 
         // Contact & footer
         contactSectionTitle: "Liên Hệ",
@@ -340,10 +364,6 @@ langToggleBtn.addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'vn' : 'en';
     localStorage.setItem('lang', currentLang);
     setLanguage(currentLang);
-
-    // Clear currency result on language switch to prevent mixed languages
-    resultDisplay.innerHTML = '---';
-
     trackEvent('language_switch', { selected_language: currentLang });
 });
 
@@ -381,59 +401,6 @@ async function fetchPersonalizedGreeting() {
     }
     renderGreeting();
 }
-
-// ==========================================
-// 5. LIVE CURRENCY CONVERTER API
-// ==========================================
-const convertBtn = $('#convert-btn');
-const amountInput = $('#currency-amount');
-const baseSelect = $('#currency-base');
-const targetSelect = $('#currency-target');
-const resultDisplay = $('#currency-result');
-const resultWrap = $('.converter-result');
-
-async function convertCurrency() {
-    const dict = translations[currentLang];
-    const amount = Number(amountInput.value);
-    const base = baseSelect.value;
-    const target = targetSelect.value;
-
-    if (!amountInput.value || !(amount > 0)) {
-        resultDisplay.textContent = dict.currencyInvalid;
-        return;
-    }
-
-    convertBtn.disabled = true;
-    resultDisplay.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-
-    try {
-        const response = await fetch(`https://api.exchangerate-api.com/v4/latest/${base}`);
-        if (!response.ok) throw new Error('API failed');
-
-        const data = await response.json();
-        const rate = data.rates[target];
-        const converted = Number((amount * rate).toFixed(2));
-
-        const locale = currentLang === 'en' ? 'en-US' : 'vi-VN';
-        const fmt = new Intl.NumberFormat(locale);
-        resultDisplay.innerHTML = `${fmt.format(amount)} ${base} = <span class="accent">${fmt.format(converted)} ${target}</span>`;
-
-        // Little "pop" so the new value feels alive
-        resultWrap.classList.remove('pop');
-        void resultWrap.offsetWidth;
-        resultWrap.classList.add('pop');
-
-        trackEvent('currency_converted', { base, target });
-    } catch (error) {
-        console.error('Currency API Error:', error);
-        resultDisplay.textContent = dict.currencyError;
-    } finally {
-        convertBtn.disabled = false;
-    }
-}
-
-convertBtn.addEventListener('click', convertCurrency);
-amountInput.addEventListener('keydown', e => { if (e.key === 'Enter') convertCurrency(); });
 
 // ==========================================
 // 6. PERSISTENT THEME TOGGLE (circular reveal)
@@ -528,7 +495,7 @@ const sectionObserver = new IntersectionObserver(entries => {
         navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
     });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['about', 'projects', 'experience', 'contact'].forEach(id => {
+['about', 'projects', 'experience', 'lab', 'contact'].forEach(id => {
     const section = document.getElementById(id);
     if (section) sectionObserver.observe(section);
 });

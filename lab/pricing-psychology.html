@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Psychology Lab | Dinh Gia Thinh</title>
+    <meta name="description" content="Five randomized pricing experiments on framing, anchoring, decoys, scarcity and free shipping. Part of Dinh Gia Thinh's Growth & Commerce Lab.">
+    <meta name="theme-color" content="#07090d">
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="lab.css">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9FC9S234L6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-9FC9S234L6');
+    </script>
+</head>
+<body class="lab-page">
+    <div class="gemini-argb-bg" aria-hidden="true">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="glow-orb orb-4"></div>
+        <div class="glow-orb orb-5"></div>
+        <div class="glow-orb orb-6"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-noise"></div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="nav-wrap">
+        <nav class="navbar" aria-label="Main">
+            <a href="../index.html" class="logo" aria-label="Portfolio home">
+                <span class="logo-mark">GT</span>
+                <span class="logo-text">Gia Thinh</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#tests" data-i18n="navTests">Tests</a></li>
+                <li><a href="#results" data-i18n="navResults">Results</a></li>
+                <li><a href="../index.html#lab" data-i18n="navBack">Portfolio</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="lang-toggle" class="icon-btn lang-btn" type="button">VN</button>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <header class="section lab-hero">
+            <a href="../index.html#lab" class="back-link reveal"><i class="fas fa-arrow-left"></i> <span data-i18n="backToLab">Growth & Commerce Lab</span></a>
+            <span class="eyebrow reveal" data-i18n="labEyebrow">Experiment 02 · Consumer psychology</span>
+            <h1 class="lab-title reveal"><span data-i18n="labTitleA">Pricing Psychology</span> <span class="gradient-text" data-i18n="labTitleB">Lab</span></h1>
+            <p class="lab-lede reveal" data-i18n="labLede">Five quick shopping decisions. Each one quietly tests a pricing principle that e-commerce brands use every day. Answer honestly first, then see what was going on.</p>
+            <div class="lab-notes reveal">
+                <span class="note-chip"><i class="far fa-clock"></i> <span data-i18n="noteTime">About 2 minutes</span></span>
+                <span class="note-chip"><i class="fas fa-random"></i> <span data-i18n="noteRandom">You see one of two versions, picked at random</span></span>
+                <span class="note-chip"><i class="fas fa-user-secret"></i> <span data-i18n="noteAnon">Anonymous</span></span>
+            </div>
+        </header>
+
+        <section class="section lab-section" id="tests">
+            <ol class="ppl-steps reveal" id="ppl-steps"></ol>
+            <div class="ppl-stage" id="ppl-stage" aria-live="polite"></div>
+        </section>
+
+        <section class="section lab-section" id="results">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 <span class="eyebrow-line"></span> <span data-i18n="resultsEyebrow">Results</span></span>
+                <h2 class="section-title" data-i18n="resultsTitle">What you just experienced</h2>
+            </div>
+            <div id="ppl-results"></div>
+            <p class="model-note reveal"><i class="fas fa-shield-alt"></i> <span data-i18n="privacyNote">Each answer is sent to Google Analytics as an anonymous event (test, version, answer) so that results across visitors can be published here later. Nothing identifies you, and your progress is only saved in this browser.</span></p>
+        </section>
+    </main>
+
+    <footer class="lab-footer">
+        <a href="../index.html#lab" class="contact-link"><i class="fas fa-arrow-left"></i> <span data-i18n="footerBack">Back to the portfolio</span></a>
+        <a href="campaign-simulator.html" class="contact-link"><span data-i18n="footerSim">Try the Campaign Simulator</span> <i class="fas fa-arrow-right"></i></a>
+    </footer>
+
+    <a href="#top" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <script src="lab-common.js"></script>
+    <script src="pricing.js"></script>
+</body>
+</html>
