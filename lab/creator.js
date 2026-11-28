@@ -7,7 +7,12 @@
    illustrative, not benchmarks.
    ========================================================= */
 
-const { $, $$, reduceMotion, t, fmtNum, fmtVND, trackEvent } = Lab;
+const { $, $$, reduceMotion, t, fmtNum, money, trackEvent } = Lab;
+
+// Money fields are stored in VND and shown in the display currency (₫ or $)
+const toField = vnd => (Lab.isUSD() ? Math.round(Lab.toDisplay(vnd) * 100) / 100 : vnd);
+const fromField = raw => Lab.fromDisplay(parseFloat(raw));
+const moneyStep = vndStep => (Lab.isUSD() ? 1 : vndStep);
 
 const MAX_CREATORS = 3;
 const MIN_CREATORS = 2;
@@ -27,7 +32,7 @@ const FIELDS = [
     { key: 'views',     step: 100,  unit: '' },
     { key: 'er',        step: 0.1,  unit: '%' },
     { key: 'ctr',       step: 0.1,  unit: '%' },
-    { key: 'fee',       step: 100000, unit: '₫' },
+    { key: 'fee',       step: 100000, unit: '₫', money: true },
     { key: 'posts',     step: 1,    unit: '' },
 ];
 
@@ -201,7 +206,7 @@ function bestSet(values, better) {
 const formatMetric = (id, v) => {
     if (v === null || !isFinite(v)) return '–';
     if (id === 'roas') return fmtRoas(v);
-    return fmtVND(v);
+    return money(v);
 };
 
 // =========================================================
@@ -212,8 +217,8 @@ function creatorCard(c, index) {
         <label class="num-field">
             <span class="num-label">${t(`f_${f.key}`)}</span>
             <span class="input-affix${f.unit ? '' : ' no-affix'}">
-                <input type="number" class="field" data-field="${f.key}" min="0" step="${f.step}" value="${c[f.key]}" inputmode="decimal">
-                ${f.unit ? `<span class="affix">${f.unit}</span>` : ''}
+                <input type="number" class="field" data-field="${f.key}" min="0" step="${f.money ? moneyStep(f.step) : f.step}" value="${f.money ? toField(c[f.key]) : c[f.key]}" inputmode="decimal">
+                ${f.unit ? `<span class="affix">${f.money ? Lab.symbol() : f.unit}</span>` : ''}
             </span>
             <span class="num-echo" data-hint="${f.key}"></span>
         </label>`).join('');
@@ -255,14 +260,18 @@ function updateCardHints() {
         hint('views', r.reach === null ? '' : t('h_views', { x: fmtPct(r.reach, r.reach < 0.1 ? 1 : 0) }));
         hint('er', t('h_er'));
         hint('ctr', t('h_ctr'));
-        hint('fee', t('h_fee', { x: fmtVND(num(c.fee)) }));
-        hint('posts', t('h_posts', { x: fmtVND(r.cost) }));
+        hint('fee', t('h_fee', { x: money(num(c.fee)) }));
+        hint('posts', t('h_posts', { x: money(r.cost) }));
     });
-    $('[data-echo="aov"]').textContent = fmtVND(num(product.aov));
+    $('[data-echo="aov"]').textContent = money(num(product.aov));
 }
 
 function syncProductInputs() {
-    $$('[data-product]').forEach(input => { input.value = product[input.dataset.product]; });
+    $$('[data-product]').forEach(input => {
+        const key = input.dataset.product;
+        input.value = key === 'aov' ? toField(product.aov) : product[key];
+        if (key === 'aov') input.step = moneyStep(1000);
+    });
 }
 
 // =========================================================
@@ -364,7 +373,7 @@ function renderVerdict(results) {
 
     if (bestC !== worstC && worstC.r.cpa > bestC.r.cpa) {
         parts.push({ icon: 'fas fa-trophy', cls: 'is-good', html: t('vBestCpa', {
-            name: name(bestC), cpa: fmtVND(bestC.r.cpa), pct: fmtPct(1 - bestC.r.cpa / worstC.r.cpa), worst: name(worstC),
+            name: name(bestC), cpa: money(bestC.r.cpa), pct: fmtPct(1 - bestC.r.cpa / worstC.r.cpa), worst: name(worstC),
         }) });
     }
 
@@ -372,18 +381,18 @@ function renderVerdict(results) {
     const profitLeader = results.map((r, i) => ({ r, c: creators[i] })).sort((a, b) => b.r.contribution - a.r.contribution)[0];
     if (profitLeader.c !== bestC.c && profitLeader.r.contribution > 0 && profitLeader.r.contribution > bestC.r.contribution) {
         parts.push({ icon: 'fas fa-coins', cls: 'is-good', html: t('vProfit', {
-            name: name(profitLeader), profit: fmtVND(profitLeader.r.contribution), orders: fmtNum(profitLeader.r.orders), best: name(bestC),
+            name: name(profitLeader), profit: money(profitLeader.r.contribution), orders: fmtNum(profitLeader.r.orders), best: name(bestC),
         }) });
     }
 
     const reachLeader = results.map((r, i) => ({ r, c: creators[i] })).sort((a, b) => b.r.views - a.r.views)[0];
     if (reachLeader && reachLeader.c !== bestC.c && reachLeader.r.views > 0) {
         parts.push({ icon: 'fas fa-bullhorn', cls: '', html: t('vReach', {
-            name: name(reachLeader), views: fmtNum(reachLeader.r.views), cpm: reachLeader.r.cpm === null ? '–' : fmtVND(reachLeader.r.cpm),
+            name: name(reachLeader), views: fmtNum(reachLeader.r.views), cpm: reachLeader.r.cpm === null ? '–' : money(reachLeader.r.cpm),
         }) });
         if (reachLeader.r.contribution < 0) {
             parts.push({ icon: 'fas fa-exclamation-triangle', cls: 'is-warn', html: t('vAwareness', {
-                name: name(reachLeader), profit: fmtVND(reachLeader.r.contribution),
+                name: name(reachLeader), profit: money(reachLeader.r.contribution),
             }) });
         }
     }
@@ -394,7 +403,7 @@ function renderVerdict(results) {
         const n = Math.floor(ref.r.cost / bestC.r.cost);
         if (n >= 2) {
             parts.push({ icon: 'fas fa-balance-scale', cls: '', html: t('vEqual', {
-                ref: name(ref), refCost: fmtVND(ref.r.cost), n, name: name(bestC),
+                ref: name(ref), refCost: money(ref.r.cost), n, name: name(bestC),
                 orders: fmtNum(n * bestC.r.orders), refOrders: fmtNum(ref.r.orders),
             }) });
         }
@@ -419,13 +428,13 @@ const TABLE_ROWS = [
     { id: 'engagements', better: 'high', fmt: v => fmtNum(v) },
     { id: 'clicks', better: 'high', fmt: v => fmtNum(v) },
     { id: 'orders', better: 'high', fmt: v => fmtNum(v) },
-    { id: 'revenue', better: 'high', fmt: v => fmtVND(v) },
-    { id: 'cost', fmt: v => fmtVND(v) },
-    { id: 'cpm', better: 'low', fmt: v => fmtVND(v) },
-    { id: 'cpe', better: 'low', fmt: v => fmtVND(v) },
-    { id: 'cpa', better: 'low', fmt: v => fmtVND(v) },
+    { id: 'revenue', better: 'high', fmt: v => money(v) },
+    { id: 'cost', fmt: v => money(v) },
+    { id: 'cpm', better: 'low', fmt: v => money(v) },
+    { id: 'cpe', better: 'low', fmt: v => money(v) },
+    { id: 'cpa', better: 'low', fmt: v => money(v) },
     { id: 'roas', better: 'high', fmt: v => fmtRoas(v) },
-    { id: 'contribution', better: 'high', fmt: v => fmtVND(v) },
+    { id: 'contribution', better: 'high', fmt: v => money(v) },
     { id: 'breakeven', fmt: v => fmtNum(v) },
 ];
 
@@ -522,7 +531,8 @@ grid.addEventListener('input', e => {
     const card = input.closest('.creator-card');
     const c = creators[parseInt(card.dataset.index, 10)];
     const key = input.dataset.field;
-    c[key] = key === 'name' ? input.value : parseFloat(input.value);
+    const isMoney = FIELDS.some(f => f.key === key && f.money);
+    c[key] = key === 'name' ? input.value : (isMoney ? fromField(input.value) : parseFloat(input.value));
     if (key === 'name') {
         const btn = $('.remove-creator', card);
         if (btn) btn.setAttribute('aria-label', t('removeCreator', { name: c.name }));
@@ -564,7 +574,8 @@ $('#reset-example').addEventListener('click', () => {
 
 $$('[data-product]').forEach(input => {
     input.addEventListener('input', () => {
-        product[input.dataset.product] = parseFloat(input.value);
+        const key = input.dataset.product;
+        product[key] = key === 'aov' ? fromField(input.value) : parseFloat(input.value);
         updateCardHints();
         renderResults();
     });
@@ -586,5 +597,5 @@ $('#metric-pills').addEventListener('click', e => {
 Lab.initChrome({
     i18n: I18N,
     sections: ['creators', 'compare'],
-    onLanguage: renderAll,
+    onRender: renderAll,     // language, currency or exchange-rate change
 });

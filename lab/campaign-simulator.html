@@ -60,6 +60,7 @@
                 <li><a href="../index.html#lab" data-i18n="navBack">Portfolio</a></li>
             </ul>
             <div class="nav-actions">
+                <button id="currency-toggle" class="icon-btn lang-btn" type="button">$</button>
                 <button id="lang-toggle" class="icon-btn lang-btn" type="button">VN</button>
                 <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
             </div>
@@ -74,6 +75,7 @@
             <h1 class="lab-title reveal"><span data-i18n="labTitleA">Campaign Planner</span> <span class="gradient-text" data-i18n="labTitleB">&amp; Simulator</span></h1>
             <p class="lab-lede reveal" data-i18n="labLede">Pick a product, set its price, and see how discounts, channel choices and ad spend decide whether a campaign actually makes money.</p>
             <div class="lab-notes reveal">
+                <span class="note-chip" data-rate-note hidden><i class="fas fa-exchange-alt"></i> <span data-rate-text></span></span>
                 <span class="note-chip"><i class="fas fa-flask"></i> <span data-i18n="noteDemo">Interactive demo</span></span>
                 <span class="note-chip"><i class="fas fa-info-circle"></i> <span data-i18n="noteAssume">Illustrative assumptions, not industry benchmarks</span></span>
             </div>
@@ -103,7 +105,7 @@
                             <label for="plan-price" class="field-label" data-i18n="lblPrice">List price</label>
                             <div class="input-affix">
                                 <input type="number" id="plan-price" class="field" min="10000" max="50000000" step="1000" inputmode="numeric">
-                                <span class="affix">₫</span>
+                                <span class="affix" data-currency-symbol>₫</span>
                             </div>
                         </div>
 

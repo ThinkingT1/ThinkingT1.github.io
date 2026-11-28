@@ -60,6 +60,7 @@
                 <li><a href="../index.html#lab" data-i18n="navBack">Portfolio</a></li>
             </ul>
             <div class="nav-actions">
+                <button id="currency-toggle" class="icon-btn lang-btn" type="button">$</button>
                 <button id="lang-toggle" class="icon-btn lang-btn" type="button">VN</button>
                 <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
             </div>
@@ -73,6 +74,7 @@
             <h1 class="lab-title reveal"><span data-i18n="labTitleA">Creator Campaign</span> <span class="gradient-text" data-i18n="labTitleB">Analyzer</span></h1>
             <p class="lab-lede reveal" data-i18n="labLede">Bigger audiences are not always better deals. Enter what you know about each creator and see who actually turns budget into orders, and who is really an awareness buy.</p>
             <div class="lab-notes reveal">
+                <span class="note-chip" data-rate-note hidden><i class="fas fa-exchange-alt"></i> <span data-rate-text></span></span>
                 <span class="note-chip"><i class="fas fa-keyboard"></i> <span data-i18n="noteOwn">Works with your own numbers</span></span>
                 <span class="note-chip"><i class="fas fa-info-circle"></i> <span data-i18n="noteExample">Pre-filled with an illustrative example</span></span>
             </div>
@@ -101,7 +103,7 @@
                 <div class="product-fields">
                     <label class="num-field">
                         <span class="num-label" data-i18n="fAov">Average order value</span>
-                        <span class="input-affix"><input type="number" class="field" data-product="aov" min="0" step="1000" inputmode="numeric"><span class="affix">₫</span></span>
+                        <span class="input-affix"><input type="number" class="field" data-product="aov" min="0" step="1000" inputmode="numeric"><span class="affix" data-currency-symbol>₫</span></span>
                         <span class="num-echo" data-echo="aov"></span>
                     </label>
                     <label class="num-field">

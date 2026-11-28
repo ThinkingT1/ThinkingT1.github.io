@@ -28,7 +28,76 @@ window.Lab = (() => {
 
     const locale = () => (lang === 'vn' ? 'vi-VN' : 'en-US');
     const fmtNum = (n, digits = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
-    const fmtVND = n => `${n < 0 ? '−' : ''}${fmtNum(Math.abs(Math.round(n)))} ₫`;
+
+    // ---------- Currency (₫ / $) ----------
+    // All amounts are stored in VND. In USD mode they are converted for display
+    // with a live rate (cached 12h), falling back to an approximate one.
+    const FX_KEY = 'fx_usd_vnd';
+    const FX_FALLBACK = 26000;
+    let currency = localStorage.getItem('currency') === 'USD' ? 'USD' : 'VND';
+    let fx = { rate: FX_FALLBACK, live: false, at: null };
+    try {
+        const cached = JSON.parse(localStorage.getItem(FX_KEY));
+        if (cached && cached.rate > 1000) fx = { rate: cached.rate, live: true, at: cached.at };
+    } catch (e) { /* ignore */ }
+
+    const isUSD = () => currency === 'USD';
+    const symbol = () => (isUSD() ? '$' : '₫');
+    const toDisplay = vnd => (isUSD() ? vnd / fx.rate : vnd);
+    const fromDisplay = x => (isUSD() ? x * fx.rate : x);
+
+    // Format an amount that is already in the display currency
+    function fmtDisplay(x) {
+        const sign = x < 0 ? '−' : '';
+        const a = Math.abs(x);
+        if (!isUSD()) return `${sign}${fmtNum(Math.round(a))} ₫`;
+        const digits = a < 100 ? 2 : 0;
+        return `${sign}${new Intl.NumberFormat(locale(), { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(a)}`;
+    }
+    // Format a VND amount in the display currency
+    const money = vnd => fmtDisplay(toDisplay(vnd));
+    // Compact form for chart axes, e.g. "5M ₫" / "$1.2K"
+    const moneyCompactDisplay = x => new Intl.NumberFormat(locale(), {
+        style: 'currency', currency: isUSD() ? 'USD' : 'VND', notation: 'compact', maximumFractionDigits: 1,
+    }).format(x);
+
+    async function loadRate() {
+        if (fx.live && fx.at && Date.now() - fx.at < 12 * 3600 * 1000) return false;
+        try {
+            const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+            if (!res.ok) throw new Error('rate request failed');
+            const data = await res.json();
+            const rate = data && data.rates && data.rates.VND;
+            if (!(rate > 1000)) throw new Error('no VND rate');
+            fx = { rate, live: true, at: Date.now() };
+            localStorage.setItem(FX_KEY, JSON.stringify(fx));
+            return true;
+        } catch (e) {
+            console.warn('Exchange rate unavailable, using approximate rate.');
+            return false;
+        }
+    }
+
+    function applyCurrencyChrome() {
+        const btn = $('#currency-toggle');
+        if (btn) {
+            btn.textContent = isUSD() ? '₫' : '$';
+            btn.setAttribute('aria-label', isUSD()
+                ? (lang === 'vn' ? 'Đổi sang VND' : 'Show prices in VND')
+                : (lang === 'vn' ? 'Đổi sang USD' : 'Show prices in USD'));
+            btn.title = btn.getAttribute('aria-label');
+        }
+        $$('[data-currency-symbol]').forEach(el => { el.textContent = symbol(); });
+        $$('[data-rate-note]').forEach(el => {
+            el.hidden = !isUSD();
+            const text = $('[data-rate-text]', el);
+            if (!text) return;
+            const rate = fmtNum(Math.round(fx.rate));
+            text.textContent = fx.live
+                ? (lang === 'vn' ? `1 USD ≈ ${rate} ₫ · tỷ giá trực tiếp` : `1 USD ≈ ${rate} ₫ · live rate`)
+                : (lang === 'vn' ? `1 USD ≈ ${rate} ₫ · tỷ giá ước tính` : `1 USD ≈ ${rate} ₫ · approximate rate`);
+        });
+    }
 
     function applyStaticText() {
         root.lang = lang === 'vn' ? 'vi' : 'en';
@@ -155,20 +224,31 @@ window.Lab = (() => {
     }
 
     /**
-     * Set up the page. `i18n` is { en: {...}, vn: {...} }; `onLanguage` re-renders
-     * dynamic content and runs once immediately; `sections` drive the active nav link.
+     * Set up the page. `i18n` is { en: {...}, vn: {...} }; `onRender` re-renders
+     * dynamic content. It runs once now and again whenever the language, the
+     * currency or the exchange rate changes. `sections` drive the active nav link.
      */
-    function initChrome({ i18n, onLanguage = () => {}, sections = [] }) {
+    function initChrome({ i18n, onRender = () => {}, sections = [] }) {
         dict = i18n;
-        const render = () => { applyStaticText(); onLanguage(lang); };
+        const render = () => { applyStaticText(); applyCurrencyChrome(); onRender(); };
         $('#lang-toggle').addEventListener('click', () => {
             lang = lang === 'en' ? 'vn' : 'en';
             localStorage.setItem('lang', lang);
             render();
             trackEvent('language_switch', { selected_language: lang });
         });
+        const curBtn = $('#currency-toggle');
+        if (curBtn) {
+            curBtn.addEventListener('click', () => {
+                currency = isUSD() ? 'VND' : 'USD';
+                localStorage.setItem('currency', currency);
+                render();
+                trackEvent('currency_switch', { currency });
+            });
+        }
         initTheme();
         render();
+        loadRate().then(updated => { if (updated && isUSD()) render(); else applyCurrencyChrome(); });
         $$('.lab-hero .reveal').forEach((el, i) => el.style.setProperty('--i', i));
         initScroll(sections);
         observeReveals();
@@ -178,7 +258,9 @@ window.Lab = (() => {
     return {
         $, $$, reduceMotion, finePointer, root,
         get lang() { return lang; },
-        t, locale, fmtNum, fmtVND, trackEvent,
+        t, locale, fmtNum, trackEvent,
+        get currency() { return currency; },
+        isUSD, symbol, toDisplay, fromDisplay, fmtDisplay, money, moneyCompactDisplay,
         initChrome, observeReveals, bindSpotlight, bindMagnetic,
     };
 })();

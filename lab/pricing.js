@@ -7,7 +7,55 @@
    after answering. Answers go to GA4 as anonymous events.
    ========================================================= */
 
-const { $, $$, reduceMotion, t, fmtNum, fmtVND, trackEvent } = Lab;
+const { $, $$, reduceMotion, t, fmtNum, trackEvent } = Lab;
+
+// Price points per currency. USD uses realistic native prices (e.g. $39.95)
+// rather than converted ones, because price psychology depends on the digits.
+const PRICES = {
+    VND: {
+        hpOld: 1000000, hpNow: 799000, save: 201000,
+        bagHigh: 2000000, bagLow: 150000, buckets: [300000, 600000, 1000000, 1500000],
+        plans: { basic: 49000, plus: 95000, premium: 99000 },
+        sneakers: 890000, skinBase: 249000, skinShip: 30000, skinTotal: 279000,
+        premiumModel: 2490000, midModel: 1290000, threshold: 300000,
+    },
+    USD: {
+        hpOld: 50, hpNow: 39.95, save: 10.05,
+        bagHigh: 150, bagLow: 15, buckets: [25, 50, 80, 120],
+        plans: { basic: 4.99, plus: 9.49, premium: 9.99 },
+        sneakers: 59, skinBase: 24, skinShip: 5, skinTotal: 29,
+        premiumModel: 199, midModel: 99, threshold: 35,
+    },
+};
+const P = () => PRICES[Lab.currency];
+
+// Format a price point in the current currency ($59, $39.95, 890,000 ₫)
+function price(x) {
+    if (!Lab.isUSD()) return Lab.fmtDisplay(x);
+    const digits = Number.isInteger(x) ? 0 : 2;
+    return new Intl.NumberFormat(Lab.locale(), { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x);
+}
+const priceShort = x => (Lab.isUSD() ? price(x) : Lab.moneyCompactDisplay(x));
+
+// Test texts get the price points as {placeholders}; a "_usd" variant wins in USD mode
+function tt(key) {
+    const k = Lab.isUSD() && I18N[Lab.lang][`${key}_usd`] ? `${key}_usd` : key;
+    const p = P();
+    return t(k, {
+        old: price(p.hpOld), now: price(p.hpNow), save: price(p.save),
+        high: price(p.bagHigh), low: price(p.bagLow),
+        premium: price(p.premiumModel), mid: price(p.midModel),
+        base: price(p.skinBase), ship: price(p.skinShip), total: price(p.skinTotal),
+        threshold: priceShort(p.threshold),
+    });
+}
+
+function bucketLabel(n) {
+    const b = P().buckets.map(priceShort);
+    if (n === 1) return t('bucketUnder', { x: b[0] });
+    if (n === 5) return t('bucketOver', { x: b[3] });
+    return t('bucketRange', { a: b[n - 2], b: b[n - 1] });
+}
 
 const STORE_KEY = 'ppl_state_v1';
 const TESTS = [
@@ -35,7 +83,7 @@ const I18N = {
 
         testN: 'Test {n}', testOf: 'Test {n} of {total}', mystery: 'Principle hidden until you answer',
         scale1: 'Very unlikely', scale2: 'Unlikely', scale3: 'Not sure', scale4: 'Likely', scale5: 'Very likely',
-        bucket1: 'Under 300k ₫', bucket2: '300k – 600k ₫', bucket3: '600k – 1M ₫', bucket4: '1M – 1.5M ₫', bucket5: 'Over 1.5M ₫',
+        bucketUnder: 'Under {x}', bucketRange: '{a} – {b}', bucketOver: 'Over {x}',
         plan_basic: 'Basic', plan_plus: 'Plus', plan_premium: 'Premium', perMonth: '/month', choosePlan: 'Choose {plan}',
         feat_songs: 'Unlimited songs', feat_noAds: 'No ads', feat_hq: 'High-quality audio', feat_offline: 'Offline listening',
         youSaw: 'You saw version {v}', youAnswered: 'Your answer: <strong>{a}</strong>', versionLabel: 'Version {v}', youTag: 'You saw this',
@@ -66,9 +114,10 @@ const I18N = {
         framing_name: 'Framing effect', framing_short: 'Framing',
         framing_scenario: 'You are shopping for new wireless headphones and find this deal.',
         framing_question: 'How likely are you to buy at this price?',
-        framing_vA: 'Discount shown as an amount: "Save 201,000 ₫"', framing_vB: 'Discount shown as a percentage: "20.1% OFF"',
-        framing_explain: 'Both versions are exactly the same deal: 799,000 ₫ instead of 1,000,000 ₫. Only the wording of the discount changed. Shoppers react to how big the number <em>looks</em>, so the same saving can feel larger or smaller depending on how it is written.',
+        framing_vA: 'Discount shown as an amount: "Save {save}"', framing_vB: 'Discount shown as a percentage: "20.1% OFF"',
+        framing_explain: 'Both versions are exactly the same deal: {now} instead of {old}. Only the wording of the discount changed. Shoppers react to how big the number <em>looks</em>, so the same saving can feel larger or smaller depending on how it is written.',
         framing_research: 'Jonah Berger\'s "Rule of 100" (<em>Contagious</em>, 2013): for prices under $100 a percentage discount tends to look bigger; above $100 the absolute amount does. With đồng, the absolute number almost always looks bigger, which is exactly why it is worth testing instead of assuming.',
+        framing_research_usd: 'Jonah Berger\'s "Rule of 100" (<em>Contagious</em>, 2013): for prices under $100 a percentage discount tends to look bigger; above $100 the absolute amount does. At {old}, this deal is under the $100 line, so the rule predicts "20.1% OFF" feels like the better deal.',
         framing_apply: 'Test discount wording on product pages, banners and ads. It costs nothing to change and can move click-through and conversion.',
         framing_ethics: 'Both framings must describe the same real discount from a price that was actually charged before.',
         framing_takeaway: 'How a discount is written changes how big it feels.',
@@ -76,10 +125,10 @@ const I18N = {
         anchoring_name: 'Anchoring', anchoring_short: 'Anchoring',
         anchoring_scenario: 'You find this bag in an online store. The price is not shown yet.',
         anchoring_question: 'What price would you expect for this bag?',
-        anchoring_vA: 'High reference: "up to 2,000,000 ₫"', anchoring_vB: 'Low reference: "from 150,000 ₫"',
+        anchoring_vA: 'High reference: "up to {high}"', anchoring_vB: 'Low reference: "from {low}"',
         anchoring_explain: 'Everyone saw the same bag. One group read a high reference price, the other a low one. Price estimates usually drift toward whichever number was seen first, even when people know it says nothing about this product.',
         anchoring_research: 'Tversky & Kahneman (1974), "Judgment under Uncertainty: Heuristics and Biases": people\'s estimates were pulled toward an arbitrary starting number, even one produced by a spinning wheel.',
-        anchoring_apply: 'Show the premium model or the original price first. Next to a 2,490,000 ₫ model, a 1,290,000 ₫ one feels reasonable.',
+        anchoring_apply: 'Show the premium model or the original price first. Next to a {premium} model, a {mid} one feels reasonable.',
         anchoring_ethics: 'The anchor must be real. A strike-through price that nobody ever paid misleads buyers.',
         anchoring_takeaway: 'The first number people see sets their sense of a fair price.',
 
@@ -106,10 +155,10 @@ const I18N = {
         shipping_name: 'Zero-price effect', shipping_short: 'Free shipping',
         shipping_scenario: 'You are buying a skincare set and reach the product page.',
         shipping_question: 'How likely are you to buy this set?',
-        shipping_vA: '249,000 ₫ + 30,000 ₫ shipping', shipping_vB: '279,000 ₫ with free shipping',
-        shipping_explain: 'Both versions cost exactly 279,000 ₫ in total. Version B moved the shipping fee into the price and called it free. The word "free" tends to beat an equal, or even bigger, saving.',
+        shipping_vA: '{base} + {ship} shipping', shipping_vB: '{total} with free shipping',
+        shipping_explain: 'Both versions cost exactly {total} in total. Version B moved the shipping fee into the price and called it free. The word "free" tends to beat an equal, or even bigger, saving.',
         shipping_research: 'Shampanier, Mazar & Ariely (2007), "Zero as a Special Price": when one option became free, people switched to it far more than the price difference alone would predict.',
-        shipping_apply: 'Free-shipping thresholds ("free shipping over 300k ₫") use this to raise order value. Shopee\'s freeship vouchers work the same way.',
+        shipping_apply: 'Free-shipping thresholds ("free shipping over {threshold}") use this to raise order value. Shopee\'s freeship vouchers work the same way.',
         shipping_ethics: 'Building shipping into the price is fine as long as the total is clear before checkout.',
         shipping_takeaway: '"Free" is valued far above its actual price difference.',
     },
@@ -126,7 +175,7 @@ const I18N = {
 
         testN: 'Bài {n}', testOf: 'Bài {n} / {total}', mystery: 'Nguyên lý được ẩn cho đến khi bạn trả lời',
         scale1: 'Rất không muốn', scale2: 'Không muốn', scale3: 'Chưa chắc', scale4: 'Muốn mua', scale5: 'Rất muốn mua',
-        bucket1: 'Dưới 300k ₫', bucket2: '300k – 600k ₫', bucket3: '600k – 1 triệu ₫', bucket4: '1 – 1,5 triệu ₫', bucket5: 'Trên 1,5 triệu ₫',
+        bucketUnder: 'Dưới {x}', bucketRange: '{a} – {b}', bucketOver: 'Trên {x}',
         plan_basic: 'Cơ bản', plan_plus: 'Plus', plan_premium: 'Premium', perMonth: '/tháng', choosePlan: 'Chọn gói {plan}',
         feat_songs: 'Nghe nhạc không giới hạn', feat_noAds: 'Không quảng cáo', feat_hq: 'Âm thanh chất lượng cao', feat_offline: 'Nghe offline',
         youSaw: 'Bạn đã thấy phiên bản {v}', youAnswered: 'Câu trả lời của bạn: <strong>{a}</strong>', versionLabel: 'Phiên bản {v}', youTag: 'Bạn đã thấy',
@@ -155,9 +204,10 @@ const I18N = {
         framing_name: 'Hiệu ứng khung (Framing)', framing_short: 'Khung giảm giá',
         framing_scenario: 'Bạn đang tìm mua tai nghe không dây và thấy ưu đãi này.',
         framing_question: 'Bạn có muốn mua với mức giá này không?',
-        framing_vA: 'Giảm giá dạng số tiền: "Tiết kiệm 201.000 ₫"', framing_vB: 'Giảm giá dạng phần trăm: "Giảm 20,1%"',
-        framing_explain: 'Hai phiên bản là cùng một ưu đãi: 799.000 ₫ thay vì 1.000.000 ₫. Chỉ cách viết mức giảm thay đổi. Người mua phản ứng theo việc con số <em>trông</em> lớn đến đâu, nên cùng một khoản tiết kiệm có thể có cảm giác lớn hoặc nhỏ tùy cách trình bày.',
+        framing_vA: 'Giảm giá dạng số tiền: "Tiết kiệm {save}"', framing_vB: 'Giảm giá dạng phần trăm: "Giảm 20,1%"',
+        framing_explain: 'Hai phiên bản là cùng một ưu đãi: {now} thay vì {old}. Chỉ cách viết mức giảm thay đổi. Người mua phản ứng theo việc con số <em>trông</em> lớn đến đâu, nên cùng một khoản tiết kiệm có thể có cảm giác lớn hoặc nhỏ tùy cách trình bày.',
         framing_research: '"Quy tắc 100" của Jonah Berger (<em>Contagious</em>, 2013): với giá dưới 100 USD, giảm theo phần trăm trông lớn hơn; trên 100 USD, số tiền tuyệt đối trông lớn hơn. Với tiền đồng, số tiền tuyệt đối hầu như luôn trông lớn hơn, đó chính là lý do nên thử nghiệm thay vì phỏng đoán.',
+        framing_research_usd: '"Quy tắc 100" của Jonah Berger (<em>Contagious</em>, 2013): với giá dưới 100 USD, giảm theo phần trăm trông lớn hơn; trên 100 USD, số tiền tuyệt đối trông lớn hơn. Ở mức {old}, ưu đãi này nằm dưới ngưỡng 100 USD, nên quy tắc dự đoán "Giảm 20,1%" sẽ có cảm giác hời hơn.',
         framing_apply: 'A/B test cách viết giảm giá trên trang sản phẩm, banner và quảng cáo. Thay đổi không tốn chi phí nhưng có thể tác động đến tỷ lệ click và chuyển đổi.',
         framing_ethics: 'Cả hai cách viết phải mô tả cùng một mức giảm thật, từ mức giá đã thực sự được áp dụng trước đó.',
         framing_takeaway: 'Cách viết mức giảm giá thay đổi cảm nhận về độ lớn của nó.',
@@ -165,10 +215,10 @@ const I18N = {
         anchoring_name: 'Hiệu ứng mỏ neo (Anchoring)', anchoring_short: 'Mỏ neo giá',
         anchoring_scenario: 'Bạn thấy chiếc túi này trên một cửa hàng online. Giá chưa được hiển thị.',
         anchoring_question: 'Bạn nghĩ chiếc túi này có giá khoảng bao nhiêu?',
-        anchoring_vA: 'Mốc giá cao: "lên đến 2.000.000 ₫"', anchoring_vB: 'Mốc giá thấp: "chỉ từ 150.000 ₫"',
+        anchoring_vA: 'Mốc giá cao: "lên đến {high}"', anchoring_vB: 'Mốc giá thấp: "chỉ từ {low}"',
         anchoring_explain: 'Mọi người đều thấy cùng một chiếc túi. Một nhóm đọc mốc giá cao, nhóm còn lại đọc mốc giá thấp. Ước tính giá thường bị kéo về phía con số nhìn thấy đầu tiên, kể cả khi người ta biết con số đó không nói gì về sản phẩm này.',
         anchoring_research: 'Tversky & Kahneman (1974), "Judgment under Uncertainty: Heuristics and Biases": ước tính của người tham gia bị kéo về phía một con số khởi đầu ngẫu nhiên, kể cả con số từ một vòng quay may mắn.',
-        anchoring_apply: 'Hiển thị mẫu cao cấp hoặc giá gốc trước. Đặt cạnh mẫu 2.490.000 ₫, mẫu 1.290.000 ₫ trở nên hợp lý.',
+        anchoring_apply: 'Hiển thị mẫu cao cấp hoặc giá gốc trước. Đặt cạnh mẫu {premium}, mẫu {mid} trở nên hợp lý.',
         anchoring_ethics: 'Mốc giá phải là thật. Giá gạch ngang mà chưa ai từng trả là đánh lừa người mua.',
         anchoring_takeaway: 'Con số đầu tiên người mua nhìn thấy định hình cảm nhận về mức giá hợp lý.',
 
@@ -195,10 +245,10 @@ const I18N = {
         shipping_name: 'Hiệu ứng "miễn phí"', shipping_short: 'Freeship',
         shipping_scenario: 'Bạn đang mua một bộ dưỡng da và mở trang sản phẩm.',
         shipping_question: 'Bạn có muốn mua bộ sản phẩm này không?',
-        shipping_vA: '249.000 ₫ + 30.000 ₫ phí vận chuyển', shipping_vB: '279.000 ₫, miễn phí vận chuyển',
-        shipping_explain: 'Cả hai phiên bản đều có tổng tiền đúng 279.000 ₫. Phiên bản B gộp phí vận chuyển vào giá và gọi là miễn phí. Chữ "miễn phí" thường thắng một khoản tiết kiệm bằng, thậm chí lớn hơn.',
+        shipping_vA: '{base} + {ship} phí vận chuyển', shipping_vB: '{total}, miễn phí vận chuyển',
+        shipping_explain: 'Cả hai phiên bản đều có tổng tiền đúng {total}. Phiên bản B gộp phí vận chuyển vào giá và gọi là miễn phí. Chữ "miễn phí" thường thắng một khoản tiết kiệm bằng, thậm chí lớn hơn.',
         shipping_research: 'Shampanier, Mazar & Ariely (2007), "Zero as a Special Price": khi một lựa chọn trở nên miễn phí, người tham gia chuyển sang nó nhiều hơn hẳn mức chênh lệch giá thực tế.',
-        shipping_apply: 'Ngưỡng miễn phí vận chuyển ("freeship cho đơn từ 300k") tận dụng hiệu ứng này để tăng giá trị đơn hàng. Voucher freeship của Shopee hoạt động theo cùng cách.',
+        shipping_apply: 'Ngưỡng miễn phí vận chuyển ("freeship cho đơn từ {threshold}") tận dụng hiệu ứng này để tăng giá trị đơn hàng. Voucher freeship của Shopee hoạt động theo cùng cách.',
         shipping_ethics: 'Gộp phí vận chuyển vào giá là chấp nhận được, miễn là tổng tiền rõ ràng trước khi thanh toán.',
         shipping_takeaway: 'Chữ "miễn phí" được đánh giá cao hơn nhiều so với chênh lệch giá thực tế.',
     },
@@ -252,9 +302,9 @@ function mockShell({ icon, tone, title, meta, body, compact }) {
 }
 
 const PLANS = {
-    basic:   { price: 49000, feats: { songs: true, noAds: false, hq: false, offline: false } },
-    plus:    { price: 95000, feats: { songs: true, noAds: true,  hq: false, offline: false } },
-    premium: { price: 99000, feats: { songs: true, noAds: true,  hq: true,  offline: true } },
+    basic:   { feats: { songs: true, noAds: false, hq: false, offline: false } },
+    plus:    { feats: { songs: true, noAds: true,  hq: false, offline: false } },
+    premium: { feats: { songs: true, noAds: true,  hq: true,  offline: true } },
 };
 
 function planCards(variant, { interactive, selected, compact }) {
@@ -265,7 +315,7 @@ function planCards(variant, { interactive, selected, compact }) {
             `<li class="${on ? 'on' : 'off'}"><i class="fas ${on ? 'fa-check' : 'fa-times'}" aria-hidden="true"></i> ${t(`feat_${f}`)}</li>`).join('');
         const inner = `
             <span class="plan-name">${t(`plan_${id}`)}</span>
-            <span class="plan-price">${fmtVND(p.price)}<small>${t('perMonth')}</small></span>
+            <span class="plan-price">${price(P().plans[id])}<small>${t('perMonth')}</small></span>
             <ul class="plan-feats">${feats}</ul>`;
         const cls = `plan-card${selected === id ? ' is-selected' : ''}`;
         return interactive
@@ -278,16 +328,16 @@ function planCards(variant, { interactive, selected, compact }) {
 function renderMock(id, variant, { compact = false, interactive = false, selected } = {}) {
     switch (id) {
         case 'framing': {
-            const badge = variant === 'A' ? t('saveAmount', { x: fmtVND(201000) }) : t('pctOff', { x: pct(20.1) });
+            const badge = variant === 'A' ? t('saveAmount', { x: price(P().save) }) : t('pctOff', { x: pct(20.1) });
             return mockShell({
                 compact, icon: 'fas fa-headphones', tone: 1,
                 title: t('prodHeadphones'), meta: t('prodHeadphonesMeta'),
-                body: `<div class="mock-price-row"><span class="mock-price">${fmtVND(799000)}</span><s class="mock-old">${fmtVND(1000000)}</s></div>
+                body: `<div class="mock-price-row"><span class="mock-price">${price(P().hpNow)}</span><s class="mock-old">${price(P().hpOld)}</s></div>
                        <span class="mock-badge">${badge}</span>`,
             });
         }
         case 'anchoring': {
-            const note = variant === 'A' ? t('anchorHigh', { x: fmtVND(2000000) }) : t('anchorLow', { x: fmtVND(150000) });
+            const note = variant === 'A' ? t('anchorHigh', { x: price(P().bagHigh) }) : t('anchorLow', { x: price(P().bagLow) });
             return mockShell({
                 compact, icon: 'fas fa-briefcase', tone: 2,
                 title: t('prodBag'), meta: t('prodBagMeta'),
@@ -309,15 +359,15 @@ function renderMock(id, variant, { compact = false, interactive = false, selecte
             return mockShell({
                 compact, icon: 'fas fa-shoe-prints', tone: 3,
                 title: t('prodSneakers'), meta: t('prodSneakersMeta'),
-                body: `<div class="mock-price-row"><span class="mock-price">${fmtVND(890000)}</span></div>
+                body: `<div class="mock-price-row"><span class="mock-price">${price(P().sneakers)}</span></div>
                        <ul class="mock-cues">${cues}<li><i class="fas fa-undo" aria-hidden="true"></i> ${t('freeReturns')}</li></ul>`,
             });
         }
         case 'shipping': {
             const body = variant === 'A'
-                ? `<div class="mock-price-row"><span class="mock-price">${fmtVND(249000)}</span></div>
-                   <p class="mock-ship">${t('plusShipping', { x: fmtVND(30000) })}</p>`
-                : `<div class="mock-price-row"><span class="mock-price">${fmtVND(279000)}</span></div>
+                ? `<div class="mock-price-row"><span class="mock-price">${price(P().skinBase)}</span></div>
+                   <p class="mock-ship">${t('plusShipping', { x: price(P().skinShip) })}</p>`
+                : `<div class="mock-price-row"><span class="mock-price">${price(P().skinTotal)}</span></div>
                    <span class="mock-badge is-green"><i class="fas fa-truck" aria-hidden="true"></i> ${t('freeShipping')}</span>`;
             return mockShell({ compact, icon: 'fas fa-spa', tone: 4, title: t('prodSkincare'), meta: t('prodSkincareMeta'), body });
         }
@@ -331,7 +381,7 @@ function renderMock(id, variant, { compact = false, interactive = false, selecte
 // =========================================================
 function answerLabel(test, value) {
     if (test.type === 'scale') return `${value}/5 · ${t(`scale${value}`)}`;
-    if (test.type === 'bucket') return t(`bucket${value}`);
+    if (test.type === 'bucket') return bucketLabel(value);
     return t(`plan_${value}`);
 }
 
@@ -342,7 +392,7 @@ function responseControl(test, answered) {
     const buttons = [1, 2, 3, 4, 5].map(n => `
         <button type="button" class="scale-btn${value === n ? ' is-selected' : ''}" data-answer="${n}" ${answered ? 'disabled' : ''} aria-pressed="${value === n}">
             ${test.type === 'scale' ? `<span class="scale-num">${n}</span>` : ''}
-            <span class="scale-label">${t(`${prefix}${n}`)}</span>
+            <span class="scale-label">${test.type === 'bucket' ? bucketLabel(n) : t(`${prefix}${n}`)}</span>
         </button>`).join('');
     return `<div class="scale ${test.type === 'bucket' ? 'is-bucket' : ''}" role="group" aria-label="${t(`${test.id}_question`)}">${buttons}</div>`;
 }
@@ -352,7 +402,7 @@ function onAnswer(test, raw) {
     const value = test.type === 'plan' ? raw : parseInt(raw, 10);
     state.answers[test.id] = value;
     save();
-    trackEvent('ppl_response', { experiment: test.id, variant: state.assign[test.id], response: String(value) });
+    trackEvent('ppl_response', { experiment: test.id, variant: state.assign[test.id], response: String(value), currency: Lab.currency });
     if (answeredCount() === TESTS.length) trackEvent('ppl_complete', {});
     renderAll({ animate: false, focusReveal: true }); // only the reveal panel animates in
 }
@@ -386,7 +436,7 @@ function revealPanel(test) {
             <figcaption>
                 <span class="compare-ver">${t('versionLabel', { v: ver })}</span>
                 ${ver === v ? `<span class="you-tag">${t('youTag')}</span>` : ''}
-                <span class="compare-desc">${t(`${test.id}_v${ver}`)}</span>
+                <span class="compare-desc">${tt(`${test.id}_v${ver}`)}</span>
             </figcaption>
             ${renderMock(test.id, ver, { compact: true, selected: ver === v && test.type === 'plan' ? value : undefined })}
         </figure>`;
@@ -399,10 +449,10 @@ function revealPanel(test) {
                 <p class="ppl-you">${t('youAnswered', { a: answerLabel(test, value) })}</p>
             </div>
             <div class="ppl-compare">${figure('A')}${figure('B')}</div>
-            <p class="ppl-explain">${t(`${test.id}_explain`)}</p>
+            <p class="ppl-explain">${tt(`${test.id}_explain`)}</p>
             <div class="ppl-facts">
-                <div class="ppl-fact"><h4><i class="fas fa-book-open" aria-hidden="true"></i> ${t('researchH')}</h4><p>${t(`${test.id}_research`)}</p></div>
-                <div class="ppl-fact"><h4><i class="fas fa-store" aria-hidden="true"></i> ${t('applyH')}</h4><p>${t(`${test.id}_apply`)}</p></div>
+                <div class="ppl-fact"><h4><i class="fas fa-book-open" aria-hidden="true"></i> ${t('researchH')}</h4><p>${tt(`${test.id}_research`)}</p></div>
+                <div class="ppl-fact"><h4><i class="fas fa-store" aria-hidden="true"></i> ${t('applyH')}</h4><p>${tt(`${test.id}_apply`)}</p></div>
                 <div class="ppl-fact is-ethics"><h4><i class="fas fa-balance-scale" aria-hidden="true"></i> ${t('ethicsH')}</h4><p>${t(`${test.id}_ethics`)}</p></div>
             </div>
             <div class="ppl-actions">
@@ -534,7 +584,7 @@ function renderResults() {
                     <p>${t(`${test.id}_takeaway`)}</p>
                 </div>
                 <dl class="result-meta">
-                    <div><dt>${t('colVersion')}</dt><dd>${v} · ${t(`${test.id}_v${v}`)}</dd></div>
+                    <div><dt>${t('colVersion')}</dt><dd>${v} · ${tt(`${test.id}_v${v}`)}</dd></div>
                     <div><dt>${t('colAnswer')}</dt><dd>${answerLabel(test, value)}</dd></div>
                 </dl>
                 <button type="button" class="result-review" data-go="${i}">${t('review')} <i class="fas fa-arrow-up"></i></button>
@@ -594,5 +644,5 @@ $('#ppl-steps').addEventListener('click', e => {
 Lab.initChrome({
     i18n: I18N,
     sections: ['tests', 'results'],
-    onLanguage: () => renderAll({ animate: false }),
+    onRender: () => renderAll({ animate: false }),   // language, currency or rate change
 });

@@ -7,7 +7,7 @@
    ========================================================= */
 
 // Shared helpers from lab-common.js
-const { $, $$, reduceMotion, t, fmtNum, fmtVND, trackEvent } = Lab;
+const { $, $$, reduceMotion, t, fmtNum, money, trackEvent } = Lab;
 
 // =========================================================
 // 1. MODEL DATA
@@ -75,7 +75,7 @@ const I18N = {
         partCost: 'Product cost', partFees: 'Fees', partContrib: 'Contribution',
         lossNote: 'Costs exceed the selling price: you lose {x} on every order before ad spend.',
         chartTitle: 'Which discount earns the most?',
-        chartSub: 'Campaign contribution after ad spend (₫), by discount level',
+        chartSub: 'Campaign contribution after ad spend, by discount level',
         chartAxisX: 'Discount', chartYou: 'Your plan', chartPeak: 'Peak', chartYouPeak: 'Your plan · peak',
         chartAria: 'Line chart of campaign contribution by discount from 0% to 50%. Your plan at {d}% earns {c}. Contribution peaks at {bd}% with {bc}.',
         ttDiscount: 'Discount', ttPrice: 'Price', ttOrders: 'Orders',
@@ -186,7 +186,7 @@ const I18N = {
         partCost: 'Giá vốn', partFees: 'Phí', partContrib: 'Lợi nhuận góp',
         lossNote: 'Chi phí vượt giá bán: bạn lỗ {x} trên mỗi đơn trước cả chi phí quảng cáo.',
         chartTitle: 'Mức giảm giá nào sinh lời nhiều nhất?',
-        chartSub: 'Lợi nhuận góp của chiến dịch sau chi phí quảng cáo (₫), theo mức giảm giá',
+        chartSub: 'Lợi nhuận góp của chiến dịch sau chi phí quảng cáo, theo mức giảm giá',
         chartAxisX: 'Mức giảm giá', chartYou: 'Kế hoạch', chartPeak: 'Đỉnh', chartYouPeak: 'Kế hoạch · đỉnh',
         chartAria: 'Biểu đồ đường lợi nhuận góp theo mức giảm giá từ 0% đến 50%. Kế hoạch {d}% đạt {c}. Lợi nhuận cao nhất ở mức {bd}% với {bc}.',
         ttDiscount: 'Giảm giá', ttPrice: 'Giá', ttOrders: 'Đơn hàng',
@@ -277,7 +277,6 @@ const I18N = {
 // =========================================================
 // 3. FORMATTING
 // =========================================================
-const fmtCompact = n => `${n < 0 ? '−' : ''}${new Intl.NumberFormat(Lab.locale(), { notation: 'compact', maximumFractionDigits: 1 }).format(Math.abs(n))}`;
 const fmtPct = (fraction, digits = 1) => `${fmtNum(fraction * 100, digits)}%`;
 const fmtRoas = n => `${fmtNum(n, 2)}x`;
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
@@ -318,8 +317,15 @@ function splitInt(total, weights) {
     return out;
 }
 
-function charmPrice(price) {
-    const r = Math.round(price / 1000) * 1000;
+// Returns a charm price in the display currency, or null
+function charmPrice(priceVnd) {
+    if (Lab.isUSD()) {
+        const p = Math.round(Lab.toDisplay(priceVnd) * 100) / 100;
+        const cents = Math.round(p * 100) % 100;
+        if (p < 2 || cents === 99 || cents === 95) return null;
+        return Math.floor(p) - 0.01;
+    }
+    const r = Math.round(priceVnd / 1000) * 1000;
     if (r < 20000) return null;
     const unit = r >= 1000000 ? 100000 : 10000;
     if (r % unit === unit - 1000) return null; // already ends in …9,000 / …99,000
@@ -404,7 +410,7 @@ function renderCategoryCards() {
 }
 
 function syncPlanInputs() {
-    $('#plan-price').value = plan.price;
+    syncPriceInput();
     ['cogs', 'fees', 'discount', 'lift', 'budget', 'weeks'].forEach(key => {
         const input = $(`#plan-${key}`);
         input.value = plan[key];
@@ -419,7 +425,7 @@ function renderPlanOutputs() {
     $('#out-plan-fees').textContent = `${plan.fees}%`;
     $('#out-plan-discount').textContent = `${plan.discount}%`;
     $('#out-plan-lift').textContent = `+${plan.lift}%`;
-    $('#out-plan-budget').textContent = fmtVND(plan.budget);
+    $('#out-plan-budget').textContent = money(plan.budget);
     $('#out-plan-weeks').textContent = plan.weeks === 1 ? t('week') : t('weeks', { n: plan.weeks });
 }
 
@@ -474,11 +480,11 @@ function renderLegend(listEl, items) {
 
 function renderUnitEconomics(res) {
     const { econ, margin, requiredLift } = res;
-    $('#ue-sell').textContent = fmtVND(econ.sell);
-    $('#ue-sell-meta').textContent = plan.discount > 0 ? t('ueSellMeta', { d: plan.discount, p: fmtVND(plan.price) }) : t('ueNoDiscount');
+    $('#ue-sell').textContent = money(econ.sell);
+    $('#ue-sell-meta').textContent = plan.discount > 0 ? t('ueSellMeta', { d: plan.discount, p: money(plan.price) }) : t('ueNoDiscount');
 
     const contribEl = $('#ue-contrib');
-    contribEl.textContent = fmtVND(econ.contrib);
+    contribEl.textContent = money(econ.contrib);
     contribEl.classList.toggle('is-bad', econ.contrib <= 0);
     const metaEl = $('#ue-contrib-meta');
     metaEl.textContent = t('ueMarginMeta', { m: fmtPct(margin) });
@@ -502,15 +508,15 @@ function renderUnitEconomics(res) {
     ].map(p => ({
         ...p,
         inside: fmtPct(p.value / total, 0),
-        title: `${p.name}: ${fmtVND(p.value)} (${fmtPct(p.value / total, 0)})`,
+        title: `${p.name}: ${money(p.value)} (${fmtPct(p.value / total, 0)})`,
     }));
     renderSegBar(bar, parts, `${t('ueTitle')}: ${parts.map(p => p.title).join(', ')}`);
-    renderLegend($('#ue-legend'), parts.filter(p => p.value > 0).map(p => ({ slot: p.slot, name: p.name, value: fmtVND(p.value) })));
+    renderLegend($('#ue-legend'), parts.filter(p => p.value > 0).map(p => ({ slot: p.slot, name: p.name, value: money(p.value) })));
 
     if (econ.contrib <= 0) {
         const note = document.createElement('p');
         note.className = 'loss-note';
-        note.textContent = t('lossNote', { x: fmtVND(-econ.contrib) });
+        note.textContent = t('lossNote', { x: money(-econ.contrib) });
         bar.before(note);
     }
 }
@@ -537,7 +543,7 @@ function renderMix(res) {
         } else {
             const strong = document.createElement('strong');
             strong.textContent = `${m.share}%`;
-            val.append(strong, document.createTextNode(` · ${fmtVND(m.budget)}`));
+            val.append(strong, document.createTextNode(` · ${money(m.budget)}`));
         }
         top.append(name, val);
         const track = document.createElement('div');
@@ -552,13 +558,13 @@ function renderMix(res) {
 }
 
 function renderTimeline(res) {
-    $('#tl-sub').textContent = t('tlSub', { days: res.totalDays, budget: fmtVND(plan.budget) });
+    $('#tl-sub').textContent = t('tlSub', { days: res.totalDays, budget: money(plan.budget) });
     const parts = res.phases.map(p => ({
         slot: p.slot,
         name: t(`ph_${p.id}`),
         value: p.share,
         inside: fmtPct(p.share, 0),
-        title: `${t(`ph_${p.id}`)}: ${fmtVND(p.budget)} (${fmtPct(p.share, 0)})`,
+        title: `${t(`ph_${p.id}`)}: ${money(p.budget)} (${fmtPct(p.share, 0)})`,
     }));
     renderSegBar($('#tl-bar'), parts, `${t('tlTitle')}: ${parts.map(p => p.title).join(', ')}`);
     renderLegend($('#tl-legend'), parts.map(p => ({ slot: p.slot, name: p.name })));
@@ -578,7 +584,7 @@ function renderTimeline(res) {
         const tdDays = document.createElement('td');
         tdDays.textContent = p.days <= 0 ? '–' : (p.start === p.end ? t('dayOne', { a: p.start }) : t('dayRange', { a: p.start, b: p.end }));
         const tdBudget = document.createElement('td');
-        tdBudget.textContent = fmtVND(p.budget);
+        tdBudget.textContent = money(p.budget);
         const tdFocus = document.createElement('td');
         const focusKey = (p.id === 'warm' || p.id === 'peak') ? `focus_${p.id}_${plan.goal}` : `focus_${p.id}`;
         tdFocus.textContent = t(focusKey);
@@ -603,7 +609,7 @@ function renderNotes(res) {
     if (charm) {
         notes.push({
             cls: '', icon: 'fas fa-tag',
-            html: t('noteCharm', { charm: fmtVND(charm), price: fmtVND(Math.round(econ.sell / 1000) * 1000), pct: fmtPct(1 - charm / econ.sell) }),
+            html: t('noteCharm', { charm: Lab.fmtDisplay(charm), price: money(econ.sell), pct: fmtPct(1 - charm / Lab.toDisplay(econ.sell)) }),
         });
     }
     notes.push({ cls: '', icon: 'fas fa-bullseye', html: t(`goalTip_${plan.goal}`) });
@@ -644,7 +650,7 @@ function niceTicks(min, max, count = 5) {
     const norm = rough / mag;
     const step = (norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10) * mag;
     const ticks = [];
-    for (let v = Math.floor(min / step) * step; v <= Math.ceil(max / step) * step + step / 2; v += step) ticks.push(Math.round(v));
+    for (let v = Math.floor(min / step) * step; v <= Math.ceil(max / step) * step + step / 2; v += step) ticks.push(Number(v.toPrecision(12)));
     return ticks;
 }
 
@@ -660,9 +666,9 @@ function renderChart(res) {
     const iw = W - m.left - m.right;
     const ih = H - m.top - m.bottom;
     const pts = res.curve;
-    const ys = pts.map(p => p.contrib);
-    const ticks = niceTicks(Math.min(0, ...ys), Math.max(0, ...ys), 5);
-    const yMin = ticks[0], yMax = ticks[ticks.length - 1];
+    const ys = pts.map(p => Lab.toDisplay(p.contrib));
+    const ticks = niceTicks(Math.min(0, ...ys), Math.max(0, ...ys), 5); // display currency
+    const yMin = Lab.fromDisplay(ticks[0]), yMax = Lab.fromDisplay(ticks[ticks.length - 1]);
     const x = d => m.left + (d / 50) * iw;
     const y = v => m.top + ((yMax - v) / (yMax - yMin)) * ih;
     chart.geom = { x, y, m, iw, ih, W, H };
@@ -671,9 +677,10 @@ function renderChart(res) {
     const area = `M${x(0)},${y(0)}${pts.map(p => `L${x(p.d).toFixed(1)},${y(p.contrib).toFixed(1)}`).join('')}L${x(50)},${y(0)}Z`;
 
     let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" tabindex="0" role="img">`;
-    ticks.forEach(v => {
-        if (v !== 0) svg += `<line class="grid" x1="${m.left}" x2="${W - m.right}" y1="${y(v)}" y2="${y(v)}"/>`;
-        svg += `<text class="tick" x="${m.left - 10}" y="${y(v) + 4}" text-anchor="end">${fmtCompact(v)}</text>`;
+    ticks.forEach(td => {
+        const v = Lab.fromDisplay(td);
+        if (td !== 0) svg += `<line class="grid" x1="${m.left}" x2="${W - m.right}" y1="${y(v)}" y2="${y(v)}"/>`;
+        svg += `<text class="tick" x="${m.left - 10}" y="${y(v) + 4}" text-anchor="end">${Lab.moneyCompactDisplay(td)}</text>`;
     });
     svg += `<line class="zero" x1="${m.left}" x2="${W - m.right}" y1="${y(0)}" y2="${y(0)}"/>`;
     for (let d = 0; d <= 50; d += 10) {
@@ -707,7 +714,7 @@ function renderChart(res) {
     $$('svg', wrap).forEach(s => s.remove());
     wrap.insertAdjacentHTML('afterbegin', svg);
     const svgEl = $('svg', wrap);
-    svgEl.setAttribute('aria-label', t('chartAria', { d: cur.d, c: fmtVND(cur.contrib), bd: best.d, bc: fmtVND(best.contrib) }));
+    svgEl.setAttribute('aria-label', t('chartAria', { d: cur.d, c: money(cur.contrib), bd: best.d, bc: money(best.contrib) }));
     tooltip.hidden = true;
 
     const showAt = index => {
@@ -726,10 +733,10 @@ function renderChart(res) {
         const strong = document.createElement('strong');
         const key = document.createElement('span');
         key.className = 'tt-key';
-        strong.append(key, document.createTextNode(fmtVND(p.contrib)));
+        strong.append(key, document.createTextNode(money(p.contrib)));
         const rows = [
             `${t('ttDiscount')}: ${p.d}%`,
-            `${t('ttPrice')}: ${fmtVND(p.sell)}`,
+            `${t('ttPrice')}: ${money(p.sell)}`,
             `${t('ttOrders')}: ${fmtNum(Math.round(p.orders))}`,
         ].map(text => { const div = document.createElement('div'); div.textContent = text; return div; });
         tooltip.append(strong, ...rows);
@@ -766,14 +773,14 @@ function renderChart(res) {
     const insight = $('#chart-insight');
     if (best.contrib <= 0) insight.innerHTML = t('insightAllLoss');
     else if (same) insight.innerHTML = t('insightPeakSame', { d: cur.d });
-    else insight.innerHTML = t('insightPeakOther', { bd: best.d, bc: fmtVND(best.contrib), c: fmtVND(cur.contrib) });
+    else insight.innerHTML = t('insightPeakOther', { bd: best.d, bc: money(best.contrib), c: money(cur.contrib) });
 
     const tbody = $('#curve-table');
     tbody.innerHTML = '';
     pts.filter(p => p.d % 5 === 0 || p.d === cur.d || p.d === best.d).forEach(p => {
         const tr = document.createElement('tr');
         if (p.d === cur.d) tr.className = 'is-current';
-        [`${p.d}%`, fmtVND(p.sell), fmtNum(Math.round(p.orders)), fmtVND(p.contrib)].forEach(text => {
+        [`${p.d}%`, money(p.sell), fmtNum(Math.round(p.orders)), money(p.contrib)].forEach(text => {
             const td = document.createElement('td');
             td.textContent = text;
             tr.append(td);
@@ -790,7 +797,7 @@ function renderPlan() {
     lastPlan = res;
     renderPlanOutputs();
     $('#cat-behavior').textContent = t(`beh_${res.cat.id}`);
-    $('#cat-assumption').innerHTML = t('catAssume', { cat: t(`cat_${res.cat.id}`), cpc: fmtVND(res.cat.cpc), cvr: fmtPct(res.cat.cvr / 100) });
+    $('#cat-assumption').innerHTML = t('catAssume', { cat: t(`cat_${res.cat.id}`), cpc: money(res.cat.cpc), cvr: fmtPct(res.cat.cvr / 100) });
     renderUnitEconomics(res);
     renderChart(res);
     renderMix(res);
@@ -847,10 +854,10 @@ function renderSim() {
     const cvr = sim.cvr / 100;
     const m = sim.margin / 100;
 
-    $('#out-sim-budget').textContent = fmtVND(budget);
-    $('#out-sim-cpc').textContent = fmtVND(cpc);
+    $('#out-sim-budget').textContent = money(budget);
+    $('#out-sim-cpc').textContent = money(cpc);
     $('#out-sim-cvr').textContent = `${fmtNum(sim.cvr, 1)}%`;
-    $('#out-sim-aov').textContent = fmtVND(aov);
+    $('#out-sim-aov').textContent = money(aov);
     $('#out-sim-margin').textContent = `${fmtNum(sim.margin, 1)}%`;
 
     const visitors = Math.round(budget / cpc);
@@ -863,16 +870,16 @@ function renderSim() {
     const beRoas = 1 / m;
     const good = contribution > 0;
 
-    setKpi($('#kpi-revenue'), fmtVND(revenue));
+    setKpi($('#kpi-revenue'), money(revenue));
     setKpi($('#kpi-roas'), fmtRoas(roas));
     setKpi($('#kpi-orders'), fmtNum(orders));
-    setKpi($('#kpi-contrib'), fmtVND(contribution), good ? 'good' : 'bad');
+    setKpi($('#kpi-contrib'), money(contribution), good ? 'good' : 'bad');
 
     $('#f-visitors').textContent = fmtNum(visitors);
     $('#f-rate').textContent = `${fmtNum(sim.cvr, 1)}%`;
     $('#f-orders').textContent = fmtNum(orders);
-    $('#f-cpa').textContent = isFinite(cpa) ? fmtVND(cpa) : '–';
-    $('#f-maxcpa').textContent = fmtVND(maxCpa);
+    $('#f-cpa').textContent = isFinite(cpa) ? money(cpa) : '–';
+    $('#f-maxcpa').textContent = money(maxCpa);
 
     // Meter: ROAS against break-even ROAS
     const scaleMax = Math.max(roas, beRoas) * 1.25 || 1;
@@ -893,19 +900,19 @@ function renderSim() {
     box.classList.toggle('is-bad', !good);
     const icon = `<span class="insight-icon"><i class="fas ${good ? 'fa-chart-line' : 'fa-exclamation-triangle'}" aria-hidden="true"></i></span>`;
     if (orders === 0) {
-        box.innerHTML = `${icon}<div><h4>${t('simBadTitle', { x: fmtVND(-contribution) })}</h4><p>${t('simNoOrders')}</p></div>`;
+        box.innerHTML = `${icon}<div><h4>${t('simBadTitle', { x: money(-contribution) })}</h4><p>${t('simNoOrders')}</p></div>`;
     } else if (good) {
         box.innerHTML = `${icon}<div><h4>${t('simGoodTitle')}</h4><p>${t('simGoodBody', {
-            roas: fmtRoas(roas), be: fmtRoas(beRoas), maxCpa: fmtVND(maxCpa), headroom: fmtVND(maxCpa - cpa),
+            roas: fmtRoas(roas), be: fmtRoas(beRoas), maxCpa: money(maxCpa), headroom: money(maxCpa - cpa),
         })}</p></div>`;
     } else {
         const beCvr = cpc / (aov * m);
         const beCpc = aov * m * cvr;
         const beAov = cpc / (cvr * m);
-        box.innerHTML = `${icon}<div><h4>${t('simBadTitle', { x: fmtVND(-contribution) })}</h4><p>${t('simBadBody')}</p><ul>
+        box.innerHTML = `${icon}<div><h4>${t('simBadTitle', { x: money(-contribution) })}</h4><p>${t('simBadBody')}</p><ul>
             <li>${t('simBadCvr', { v: fmtPct(beCvr, 2) })}</li>
-            <li>${t('simBadCpc', { v: fmtVND(beCpc) })}</li>
-            <li>${t('simBadAov', { v: fmtVND(beAov) })}</li>
+            <li>${t('simBadCpc', { v: money(beCpc) })}</li>
+            <li>${t('simBadAov', { v: money(beAov) })}</li>
         </ul></div>`;
     }
 }
@@ -960,8 +967,19 @@ $$('[data-plan]').forEach(input => {
 });
 
 const priceInput = $('#plan-price');
+
+// The list price is stored in VND; the field shows the display currency
+function syncPriceInput() {
+    const usd = Lab.isUSD();
+    priceInput.step = usd ? '0.01' : '1000';
+    priceInput.min = usd ? '0.5' : '10000';
+    priceInput.max = usd ? '2000' : '50000000';
+    priceInput.value = usd ? Math.round(Lab.toDisplay(plan.price) * 100) / 100 : plan.price;
+    priceInput.classList.remove('is-invalid');
+}
+
 priceInput.addEventListener('input', () => {
-    const v = parseFloat(priceInput.value);
+    const v = Lab.fromDisplay(parseFloat(priceInput.value));
     const ok = isFinite(v) && v >= 10000 && v <= 50000000;
     priceInput.classList.toggle('is-invalid', !ok);
     if (ok) {
@@ -969,10 +987,7 @@ priceInput.addEventListener('input', () => {
         renderPlan();
     }
 });
-priceInput.addEventListener('blur', () => {
-    priceInput.value = plan.price;
-    priceInput.classList.remove('is-invalid');
-});
+priceInput.addEventListener('blur', syncPriceInput);
 
 $('#plan-form').addEventListener('submit', e => e.preventDefault());
 
@@ -1007,7 +1022,8 @@ syncPlanInputs();
 Lab.initChrome({
     i18n: I18N,
     sections: ['planner', 'simulator'],
-    onLanguage: () => {       // runs now and on every language switch
+    onRender: () => {         // runs now and on every language or currency switch
+        syncPriceInput();
         renderCategoryCards();
         renderPlan();
         renderSim();
