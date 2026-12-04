@@ -972,6 +972,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     transform-style: preserve-3d;
 }
 .project-card.featured { grid-column: span 2; }
+.project-card.wide { grid-column: span 2; }
 .project-card h3 { font-size: 1.35rem; }
 .project-card.featured h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .project-card p { margin: 0; flex-grow: 1; font-size: 0.96rem; }
@@ -1463,6 +1464,7 @@ textarea.form-input { resize: vertical; min-height: 150px; }
     }
     .skills-grid { grid-template-columns: repeat(2, 1fr); }
     .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-card.wide { grid-column: auto; }
     .music-cta-inner { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 22px; }
     .chip-a { left: -4%; }
     .chip-b { right: -6%; }
