@@ -113,6 +113,15 @@ const translations = {
         job2Task3Text: "Consistently achieved strict BPO performance metrics including CSAT, First Contact Resolution (FCR), and Average Handle Time (AHT) while maintaining meticulous policy adherence to prevent airline financial penalties (ADMs).",
         job2Task4Tag: "Consumer Behavior & CRM:",
         job2Task4Text: "Acted as a frontline mediator for global travel disputes, observing real-time customer friction points in the digital booking journey to analyze digital trust, user experience (UX), and platform abandonment.",
+        job3Title: "Web Developer & Digital Marketing Specialist",
+        job3Task1Tag: "Tech Stack:",
+        job3Task1Text: "HTML, JavaScript, CSS, PHP, GitHub, Google Analytics 4, Adobe Premiere Pro, CapCut, Topaz AI Upscaler, HandBrake.",
+        job3Task2Tag: "Website Development:",
+        job3Task2Text: "Built and maintained the company's web pages, handling layout fixes, backend inquiry forms and live code deployments via GitHub.",
+        job3Task3Tag: "Video Production:",
+        job3Task3Text: "Prepared video assets for the website by editing raw footage in Premiere Pro and CapCut, upscaling low-resolution clips with Topaz AI and compressing files with HandBrake to keep pages loading fast.",
+        job3Task4Tag: "Analytics & Tracking:",
+        job3Task4Text: "Configured Google Analytics 4 and custom JavaScript event triggers ahead of launch to track page views, scroll depth and form submissions.",
 
         // Growth & Commerce Lab
         navLab: "Lab",
@@ -257,6 +266,15 @@ const translations = {
         job2Task3Text: "Liên tục đạt các chỉ số hiệu suất BPO nghiêm ngặt (CSAT, FCR, AHT), đồng thời tuân thủ chính sách chặt chẽ để tránh các khoản phạt tài chính từ hãng hàng không (ADM).",
         job2Task4Tag: "Hành vi Người tiêu dùng & CRM:",
         job2Task4Text: "Đóng vai trò điều phối viên cho các tranh chấp du lịch toàn cầu, quan sát các điểm nghẽn thực tế của khách hàng để phân tích trải nghiệm người dùng (UX) và tỷ lệ từ bỏ nền tảng.",
+        job3Title: "Lập trình viên Web & Chuyên viên Digital Marketing",
+        job3Task1Tag: "Công nghệ sử dụng:",
+        job3Task1Text: "HTML, JavaScript, CSS, PHP, GitHub, Google Analytics 4, Adobe Premiere Pro, CapCut, Topaz AI Upscaler, HandBrake.",
+        job3Task2Tag: "Phát triển Website:",
+        job3Task2Text: "Xây dựng và duy trì các trang web của công ty, xử lý lỗi bố cục, form liên hệ phía backend và triển khai mã nguồn trực tiếp qua GitHub.",
+        job3Task3Tag: "Sản xuất Video:",
+        job3Task3Text: "Chuẩn bị video cho website: dựng video thô bằng Premiere Pro và CapCut, nâng cấp độ phân giải các đoạn video chất lượng thấp bằng Topaz AI và nén file bằng HandBrake để trang tải nhanh.",
+        job3Task4Tag: "Phân tích & Theo dõi:",
+        job3Task4Text: "Cấu hình Google Analytics 4 và các sự kiện JavaScript tùy chỉnh trước khi ra mắt để theo dõi lượt xem trang, độ sâu cuộn trang và lượt gửi form.",
 
         // Growth & Commerce Lab
         navLab: "Lab",
